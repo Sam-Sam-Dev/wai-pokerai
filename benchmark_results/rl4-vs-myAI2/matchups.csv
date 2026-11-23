@@ -1,0 +1,13 @@
+suite,bot,opponent,shared_matches,finished_ahead,ahead_pct
+heads-up,myAI03,myAI03_beat_examples,64,43,67.19
+heads-up,myAI03,myAI03_generalize,64,32,50.0
+heads-up,myAI03,myAI2,64,24,37.5
+heads-up,myAI03_beat_examples,myAI03,64,21,32.81
+heads-up,myAI03_beat_examples,myAI03_generalize,64,25,39.06
+heads-up,myAI03_beat_examples,myAI2,64,25,39.06
+heads-up,myAI03_generalize,myAI03,64,32,50.0
+heads-up,myAI03_generalize,myAI03_beat_examples,64,39,60.94
+heads-up,myAI03_generalize,myAI2,64,20,31.25
+heads-up,myAI2,myAI03,64,40,62.5
+heads-up,myAI2,myAI03_beat_examples,64,39,60.94
+heads-up,myAI2,myAI03_generalize,64,44,68.75

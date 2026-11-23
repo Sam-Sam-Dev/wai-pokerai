@@ -1,0 +1,9 @@
+suite,bot,appearances,wins,win_pct,mean_finish_percentile,mean_peak_chips,mean_wai_score,bad_actions
+full-field,myAI03_examples80,80,17.0,21.25,53.04,599.4,646.52,0
+full-field,myAI,80,15.0,18.75,52.5,616.0,662.75,0
+full-field,myAI2,80,15.0,18.75,43.93,564.74,605.49,0
+full-field,myAI03,80,12.0,15.0,53.93,554.9,602.65,0
+full-field,myAI03_selfplay80,80,8.0,10.0,48.04,510.0,553.62,0
+full-field,examples/bill_chen,80,6.0,7.5,64.11,507.59,562.46,0
+full-field,examples/raise_by_pot,80,4.0,5.0,16.07,407.09,428.34,0
+full-field,examples/go_all_in_on_pair,80,3.0,3.75,68.39,421.98,479.85,0

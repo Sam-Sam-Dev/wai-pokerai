@@ -1,0 +1,63 @@
+{
+  "seed": 238614709,
+  "counts": {
+    "mixed": 48,
+    "held-out": 24,
+    "heads-up-myAI": 12,
+    "heads-up-myAI2": 12
+  },
+  "bots": {
+    "myAI03_generalize": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_generalize.py",
+      "sha256": "c69a5508c368d9517da8e696d779930e4484da3df6b82c04a4106f891791ad83"
+    },
+    "myAI03_beat_examples": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+      "sha256": "3098bad5453486908bbbd88397be848fd71423f1278a60766f49182bae366b9f"
+    },
+    "myAI02": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI02.py",
+      "sha256": "8be2aa988ae0775fcbbc19d85e7d99067d38abfd71e1044deba89ee1f3af3832"
+    },
+    "myAI01": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI01.py",
+      "sha256": "1ce3ce4ae7632f0736fbdd9d2707e09ccd59428abc47dc754dd34304f8d9b22a"
+    },
+    "myAIkag": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+      "sha256": "015c60146a9f6125940c8c46146acd282a1125379d286cb948539e18d64eac7d"
+    },
+    "myAI": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+      "sha256": "cfa8bc26db4323f0dd2ff8786329812e749279921ef8f5b2e3a272f4206bfb1e"
+    },
+    "myAI2": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+      "sha256": "efe894822b92fc027706c5a68914db524c9fa31e8803e6378900843699b4084c"
+    },
+    "examples/go_all_in_on_pair": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/go_all_in_on_pair.py",
+      "sha256": "b13584cff02fecab58bfdd6ebcccb32e84fed38a01834c71ccbec583cfe2a575"
+    },
+    "examples/raise_by_pot": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/raise_by_pot.py",
+      "sha256": "ce5ac3cdcdbf0ba8fca75025c65b0ea920a4caade240c282c69cb48c35692ade"
+    },
+    "examples/call_when_blind": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/call_when_blind.py",
+      "sha256": "2d2ce3d4fe6bc2735f2ccfc2cd9bdeba420a44dc027e7267ddf598802e2bcf3b"
+    },
+    "baseline": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+      "sha256": "011694a76bda9c87d206b083d6bcd6a90c409d6317646200a4cd17ae6c2514fe"
+    },
+    "chip": {
+      "path": "/Users/samsamhq/Documents/waipoker/rl4/runs/reward-pilot-20261123/chip/chip_bot.py",
+      "sha256": "116c9c0bd2ea03ded2d29170d67998c5d992c101af1550b73127d90d0524c8af"
+    },
+    "tournament": {
+      "path": "/Users/samsamhq/Documents/waipoker/rl4/runs/reward-pilot-20261123/tournament/tournament_bot.py",
+      "sha256": "fa7eb20e26f798a3768acae91d1a5c582c2fdf35c2450a612011b6cc75bbe807"
+    }
+  }
+}

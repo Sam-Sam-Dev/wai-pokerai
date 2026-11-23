@@ -1,0 +1,13 @@
+suite,batch,bot,appearances,wins,avg_place,bad_actions
+heads-up,1,myAI03,64,24.0,1.62,0
+heads-up,1,myAI2,64,40.0,1.38,0
+heads-up,2,myAI03_generalize,64,20.0,1.69,0
+heads-up,2,myAI2,64,44.0,1.31,0
+heads-up,3,myAI03_beat_examples,64,25.0,1.61,0
+heads-up,3,myAI2,64,39.0,1.39,0
+heads-up,4,myAI03,64,32.0,1.5,0
+heads-up,4,myAI03_generalize,64,32.0,1.5,0
+heads-up,5,myAI03,64,43.0,1.33,0
+heads-up,5,myAI03_beat_examples,64,21.0,1.67,0
+heads-up,6,myAI03_beat_examples,64,25.0,1.61,0
+heads-up,6,myAI03_generalize,64,39.0,1.39,0

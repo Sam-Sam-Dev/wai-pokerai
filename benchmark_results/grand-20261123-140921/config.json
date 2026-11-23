@@ -1,0 +1,26 @@
+{
+  "list": false,
+  "include": [
+    "myAI03",
+    "myAI03_mc",
+    "myAI2",
+    "myAI2_no_mc"
+  ],
+  "batches": 0,
+  "matches": 8,
+  "full_field": 0,
+  "duels": 100,
+  "table_size": 8,
+  "hands": 0,
+  "timeout": 1.0,
+  "workers": 6,
+  "seed": 20261123,
+  "out": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/grand-20261123-140921",
+  "bots": {
+    "myAI03": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "myAI03_mc": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_mc.py",
+    "myAI2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+    "myAI2_no_mc": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2_no_mc.py"
+  },
+  "planned_matches": 1200
+}

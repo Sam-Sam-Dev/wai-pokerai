@@ -1,0 +1,34 @@
+{
+  "list": false,
+  "include": [
+    "myAI03_generalize",
+    "myAI03_beat_examples",
+    "myAI03",
+    "myAI02",
+    "myAI01",
+    "myAIkag",
+    "myAI",
+    "myAI2"
+  ],
+  "batches": 0,
+  "matches": 8,
+  "full_field": 48,
+  "duels": 4,
+  "table_size": 8,
+  "hands": 0,
+  "timeout": 1.0,
+  "workers": 6,
+  "seed": 831726401,
+  "out": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/rl4-curriculum-comparison",
+  "bots": {
+    "myAI03_generalize": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_generalize.py",
+    "myAI03_beat_examples": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+    "myAI03": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "myAI02": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI02.py",
+    "myAI01": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI01.py",
+    "myAIkag": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+    "myAI": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "myAI2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py"
+  },
+  "planned_matches": 272
+}

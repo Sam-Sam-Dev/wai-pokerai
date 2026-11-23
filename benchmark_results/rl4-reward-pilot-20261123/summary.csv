@@ -1,0 +1,17 @@
+suite,arm,matches,wins,mean_wai_score,bad_actions,win_rate_delta_95_pct_points,score_delta_95
+mixed,baseline,48,8,669.31,0,,
+mixed,chip,48,6,544.65,0,,
+mixed,tournament,48,4,513.1,0,,
+mixed,tournament minus chip,48,-2,-31.54,0,"[-14.6, 6.2]","[-169.46, 112.33]"
+held-out,baseline,24,7,465.83,0,,
+held-out,chip,24,9,484.29,0,,
+held-out,tournament,24,8,490.75,0,,
+held-out,tournament minus chip,24,-1,6.46,0,"[-20.8, 12.5]","[-78.26, 97.96]"
+heads-up-myAI,baseline,12,6,324.5,0,,
+heads-up-myAI,chip,12,3,287.08,0,,
+heads-up-myAI,tournament,12,5,324.83,0,,
+heads-up-myAI,tournament minus chip,12,2,37.75,0,"[0.0, 33.3]","[11.42, 65.75]"
+heads-up-myAI2,baseline,12,3,296.67,0,,
+heads-up-myAI2,chip,12,4,311.33,0,,
+heads-up-myAI2,tournament,12,3,284.42,0,,
+heads-up-myAI2,tournament minus chip,12,-1,-26.92,0,"[-41.7, 25.0]","[-88.58, 35.0]"

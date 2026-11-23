@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>River — Table companion</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="/"><span class="brand-mark">♠</span><span>river<span class="brand-sub">TABLE COMPANION</span></span></a><div class="header-right"><span id="connection" class="status">Connecting</span><button class="quiet" id="refresh">Refresh</button><button class="quiet" id="help-toggle">How to log</button></div></header>
+<main><div class="page-heading"><div><p class="eyebrow">YOUR TABLE. YOUR DECISIONS.</p><h1 id="page-title">A clearer read on every hand.</h1><p id="subtitle">Log your live game. See the ranges. Make your move.</p></div><span class="local-badge">LOCAL SESSION <span>↗</span></span></div>
+<div id="error" role="alert" hidden></div>
+<section id="guide" class="panel guide" hidden><div class="section-title"><h2>A quick guide</h2><button id="help-close" class="quiet">Close</button></div><div class="guide-grid"><div><h3>Set the table</h3><p>Names in clockwise order. Select your seat and the button. Use whole chips or cents consistently. First action is after the button on every street.</p></div><div><h3>Log what happened</h3><p><strong>Bet 60</strong> opens betting. <strong>Raise to 60</strong> makes the street total 60. <strong>Raise by 60</strong> adds 60 to the highest bet. Suggestions are never applied automatically.</p></div><div><h3>Cards & reveals</h3><p>Use <strong>Ah Kd</strong> or <strong>AhKd</strong>. Flop: three cards; turn/river: one new card. Only log opponents’ publicly shown cards. Unknown cards stay unknown.</p></div><div><h3>What the numbers mean</h3><p>Used range includes blockers and prior blending. Raw model is available after a current-street action. EV is estimated chip profit, not a guarantee.</p></div></div></section>
+<div id="content"><div class="panel loading">Connecting to your local model…</div></div>
+<footer><span>Manual game logger · No opponents are automated</span><span>Private on this computer · Keep this server running</span></footer>
+</main><div id="busy" class="busy" hidden><span class="spinner"></span><span>Reading the table…</span></div>
+</body></html>

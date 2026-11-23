@@ -1,0 +1,46 @@
+{
+  "seed": 831726402,
+  "candidates": [
+    "myAI03",
+    "myAI03_generalize",
+    "myAI03_beat_examples"
+  ],
+  "examples": [
+    "examples/bill_chen",
+    "examples/phil_hellmuth",
+    "examples/sklansky_and_malmuth",
+    "examples/real_play_statistics",
+    "examples/raise_by_big_blind_unless_raised",
+    "examples/player_notes",
+    "examples/exploiter"
+  ],
+  "planned_matches": 144,
+  "hands": 0,
+  "timeout": 1.0,
+  "table_size": 8,
+  "bots": {
+    "myAI03": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "myAI03_generalize": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_generalize.py",
+    "myAI03_beat_examples": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+    "examples/bill_chen": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/bill_chen.py",
+    "examples/phil_hellmuth": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/phil_hellmuth.py",
+    "examples/sklansky_and_malmuth": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/sklansky_and_malmuth.py",
+    "examples/real_play_statistics": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/real_play_statistics.py",
+    "examples/raise_by_big_blind_unless_raised": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/raise_by_big_blind_unless_raised.py",
+    "examples/player_notes": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/player_notes.py",
+    "examples/exploiter": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/exploiter.py"
+  },
+  "sha256": {
+    "myAI03": "011694a76bda9c87d206b083d6bcd6a90c409d6317646200a4cd17ae6c2514fe",
+    "myAI03_generalize": "c69a5508c368d9517da8e696d779930e4484da3df6b82c04a4106f891791ad83",
+    "myAI03_beat_examples": "3098bad5453486908bbbd88397be848fd71423f1278a60766f49182bae366b9f",
+    "examples/bill_chen": "9072c711906214419934940fc0fe7d303cff924e48610db5846b79aaea5171db",
+    "examples/phil_hellmuth": "0a41332e6a135dda1fefe01d8d5abc690941800d7eb0f83078e429a80e9a73f8",
+    "examples/sklansky_and_malmuth": "f39096373a467153dcc146d1c9fe53fe584a4fe80f5dec3eb701f256a18f1154",
+    "examples/real_play_statistics": "49471c87ef8648d35d59e28bf5fa4dea44d6d6fe6e861380a7b9d664dadb490a",
+    "examples/raise_by_big_blind_unless_raised": "27188080359f4f928b4d2312c3d6256454edca36fbef099b270ccad598807288",
+    "examples/player_notes": "3f35c6af4c4c15e1131603c0c71fad50523879952bf64b7378e7514e947acd57",
+    "examples/exploiter": "ca131e28c44f623ea4f40373bb0acdb7fa9d0127016426bb87b44ead6cd245d7"
+  },
+  "design": "One candidate per tournament. Same deal and seat for each candidate, balanced across all eight seats."
+}

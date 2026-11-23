@@ -1,0 +1,11 @@
+suite,bot,appearances,wins,win_pct,mean_finish_percentile,mean_peak_chips,mean_wai_score,bad_actions
+full-field,examples/exploiter,144,51.0,35.42,65.97,889.26,945.44,0
+full-field,myAI03_beat_examples,48,17.0,35.42,51.79,819.31,865.56,0
+full-field,myAI03,48,17.0,35.42,50.6,792.75,838.17,0
+full-field,myAI03_generalize,48,15.0,31.25,44.94,735.23,776.69,0
+full-field,examples/phil_hellmuth,144,14.0,9.72,50.1,483.97,529.03,0
+full-field,examples/real_play_statistics,144,11.0,7.64,48.51,488.14,532.1,0
+full-field,examples/bill_chen,144,9.0,6.25,55.95,491.57,540.74,0
+full-field,examples/sklansky_and_malmuth,144,7.0,4.86,44.84,411.76,453.15,0
+full-field,examples/player_notes,144,2.0,1.39,37.2,370.49,406.53,0
+full-field,examples/raise_by_big_blind_unless_raised,144,1.0,0.69,48.31,262.46,306.28,0

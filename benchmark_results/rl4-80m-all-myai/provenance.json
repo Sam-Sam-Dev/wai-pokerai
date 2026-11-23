@@ -1,0 +1,191 @@
+{
+  "myAI": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "bot_sha256": "cfa8bc26db4323f0dd2ff8786329812e749279921ef8f5b2e3a272f4206bfb1e"
+  },
+  "myAI01": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI01.py",
+    "bot_sha256": "1ce3ce4ae7632f0736fbdd9d2707e09ccd59428abc47dc754dd34304f8d9b22a"
+  },
+  "myAI02": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI02.py",
+    "bot_sha256": "8be2aa988ae0775fcbbc19d85e7d99067d38abfd71e1044deba89ee1f3af3832"
+  },
+  "myAI03": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "bot_sha256": "011694a76bda9c87d206b083d6bcd6a90c409d6317646200a4cd17ae6c2514fe"
+  },
+  "myAI03_beat_examples": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+    "bot_sha256": "3098bad5453486908bbbd88397be848fd71423f1278a60766f49182bae366b9f"
+  },
+  "myAI03_generalize": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_generalize.py",
+    "bot_sha256": "c69a5508c368d9517da8e696d779930e4484da3df6b82c04a4106f891791ad83"
+  },
+  "myAI03_mc": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_mc.py",
+    "bot_sha256": "0d2d5e3bb577eb89996052b88e3f3574a717977ab3d972301f5ce749b0e1c51c"
+  },
+  "myAI2": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+    "bot_sha256": "efe894822b92fc027706c5a68914db524c9fa31e8803e6378900843699b4084c"
+  },
+  "myAI2_no_mc": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2_no_mc.py",
+    "bot_sha256": "917342558a36b2082f0b88f72d2012ef7f744a163272b38678eb572ff2466a26"
+  },
+  "myAI3": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI3.py",
+    "bot_sha256": "e74bf838808cb5657656b313b7518965057d078a58d0180760765c05ae68d55d"
+  },
+  "myAIkag": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+    "bot_sha256": "015c60146a9f6125940c8c46146acd282a1125379d286cb948539e18d64eac7d"
+  },
+  "myAIold": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIold.py",
+    "bot_sha256": "c00c1cc27809f84e1acae662e2bb9520abca662b29b142b12c1b1a651f028e23"
+  },
+  "myAIold2": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIold2.py",
+    "bot_sha256": "039cc23de4e7d1f9e3725a12ff3c6db55c4745aa81e70c32428655ecef938017"
+  },
+  "myAIrlmps": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIrlmps.py",
+    "bot_sha256": "3ee540e0746a51051d54c0f177c8fe203830446a897fa2110f143074e2049bc1"
+  },
+  "myAIrun2": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIrun2.py",
+    "bot_sha256": "1104138a8f07a25b291ed12775e0b36fc57bdbe88c0c614fb7477b187ccbb865"
+  },
+  "myAI03_examples80": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_examples80.py",
+    "bot_sha256": "cb76066a41a6c54163c279680080562857801fce88786900ec3cf0a79c76f100",
+    "policy": "/Users/samsamhq/Documents/waipoker/rl4/runs/examples-only-80m-20261123-151219/policy.npz",
+    "policy_sha256": "64f582ebe363556456cb9cbe65a7391435434d5c3a81dea8e4076624286f7eb7",
+    "checkpoint_sha256": "f2e8a52e05bff0ccbfba7e56518cc19a17919097161948522a23d46305bd0704",
+    "block": 290,
+    "hands": 593920,
+    "training_config": {
+      "tables": 4096,
+      "seats": 8,
+      "width": 128,
+      "seed": 178,
+      "lr": 5e-05,
+      "entropy": 0.01,
+      "blocks": 100000,
+      "waves": 32,
+      "save_every": 10,
+      "snapshot_interval": 256,
+      "example_fraction": 0.0625,
+      "snapshot_fraction": 0.125,
+      "adaptive_tables": 64,
+      "exploiter_sims": 16,
+      "coach_every": 0,
+      "eval_tables": 48,
+      "eval_waves": 32,
+      "eval_seed": 314159,
+      "coach_opponents": [
+        "snapshot",
+        "mixed_examples",
+        "bill_chen",
+        "phil_hellmuth",
+        "sklansky_and_malmuth",
+        "real_play_statistics",
+        "raise_by_big_blind_unless_raised",
+        "player_notes",
+        "exploiter",
+        "myAI",
+        "myAI2",
+        "myAIold",
+        "myAIold2"
+      ],
+      "eval_probe_tables": 32,
+      "eval_probe_waves": 32,
+      "curriculum": [
+        {
+          "mode": "examples",
+          "blocks": 1,
+          "opponents": [
+            "bill_chen",
+            "phil_hellmuth",
+            "sklansky_and_malmuth",
+            "real_play_statistics",
+            "raise_by_big_blind_unless_raised",
+            "player_notes",
+            "exploiter",
+            "myAI",
+            "myAI2",
+            "myAIold",
+            "myAIold2"
+          ],
+          "shuffle_opponents": true,
+          "opponent_seats": 7
+        }
+      ],
+      "archive_every": 25,
+      "probe_lr": 0.0003,
+      "eval_exploiter_sims": 48
+    }
+  },
+  "myAI03_selfplay80": {
+    "bot": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_selfplay80.py",
+    "bot_sha256": "0f1fcba22c479376e354665e64218e2577844da3a810bb6f3ac821e17c9b63bc",
+    "policy": "/Users/samsamhq/Documents/waipoker/rl4/runs/self-play-80m-20261123-151307/policy.npz",
+    "policy_sha256": "31bd5b9b1212376b4401b2b12a2d0875aaeeed6319c9cfdfe955fb38903b3e93",
+    "checkpoint_sha256": "39e3bb57723caa988d4416007ee33f88b55a2ed6df88afe881df557776d09e28",
+    "block": 13973,
+    "hands": 457867264,
+    "training_config": {
+      "tables": 8192,
+      "seats": 8,
+      "width": 128,
+      "seed": 179,
+      "lr": 5e-05,
+      "entropy": 0.01,
+      "blocks": 100000,
+      "waves": 4,
+      "save_every": 10,
+      "snapshot_interval": 256,
+      "example_fraction": 0.0625,
+      "snapshot_fraction": 0.125,
+      "adaptive_tables": 32,
+      "exploiter_sims": 8,
+      "coach_every": 0,
+      "eval_tables": 64,
+      "eval_waves": 32,
+      "eval_seed": 314159,
+      "coach_opponents": [
+        "snapshot",
+        "learned-exploiter",
+        "myAI",
+        "myAI2"
+      ],
+      "eval_probe_tables": 32,
+      "eval_probe_waves": 32,
+      "curriculum": [
+        {
+          "mode": "self-play",
+          "blocks": 100
+        },
+        {
+          "mode": "snapshot-pool",
+          "blocks": 40
+        },
+        {
+          "mode": "self-play",
+          "blocks": 50,
+          "active_seats": 6
+        },
+        {
+          "mode": "snapshot-pool",
+          "blocks": 10,
+          "active_seats": 6
+        }
+      ],
+      "archive_every": 200,
+      "probe_lr": 0.0003
+    }
+  }
+}

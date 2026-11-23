@@ -1,0 +1,5 @@
+suite,bot,appearances,wins,win_pct,mean_finish_percentile,mean_peak_chips,mean_wai_score,bad_actions
+heads-up,myAI2,192,123.0,64.06,64.06,339.36,355.77,0
+heads-up,myAI03,192,99.0,51.56,51.56,316.64,331.79,0
+heads-up,myAI03_generalize,192,91.0,47.4,47.4,313.72,328.46,0
+heads-up,myAI03_beat_examples,192,71.0,36.98,36.98,296.72,310.42,0

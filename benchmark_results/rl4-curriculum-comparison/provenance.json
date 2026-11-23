@@ -1,0 +1,328 @@
+{
+  "myAI03_generalize": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_generalize.py",
+    "sha256": "c69a5508c368d9517da8e696d779930e4484da3df6b82c04a4106f891791ad83",
+    "policy": "/Users/samsamhq/Documents/waipoker/rl4/runs/generalize-myAI03/policy.npz",
+    "policy_sha256": "f5218af499d24ccdfc59b0c123d87c5f359fb0fe3b3071aa09813d36ce4fd75e",
+    "checkpoint": "/Users/samsamhq/Documents/waipoker/rl4/runs/generalize-myAI03/checkpoint.pt",
+    "checkpoint_sha256": "2fa252329358688b4062860bd47b5959963c779d21b1a45b670376a3dc9f4c25",
+    "block": 3200,
+    "hands": 100106240,
+    "training_config": {
+      "tables": 8192,
+      "seats": 8,
+      "width": 128,
+      "seed": 143,
+      "lr": 5e-05,
+      "entropy": 0.01,
+      "blocks": 3200,
+      "waves": 4,
+      "save_every": 10,
+      "snapshot_interval": 256,
+      "example_fraction": 0.0625,
+      "snapshot_fraction": 0.125,
+      "adaptive_tables": 32,
+      "exploiter_sims": 8,
+      "coach_every": 200,
+      "eval_tables": 64,
+      "eval_waves": 32,
+      "eval_seed": 314159,
+      "coach_opponents": [
+        "snapshot",
+        "learned-exploiter",
+        "myAI",
+        "myAI2"
+      ],
+      "eval_probe_tables": 32,
+      "eval_probe_waves": 32,
+      "curriculum": [
+        {
+          "mode": "self-play",
+          "blocks": 120
+        },
+        {
+          "mode": "snapshot-pool",
+          "blocks": 40
+        },
+        {
+          "mode": "self-play",
+          "blocks": 15,
+          "active_seats": 6
+        },
+        {
+          "mode": "snapshot-pool",
+          "blocks": 10,
+          "active_seats": 6
+        },
+        {
+          "mode": "self-play",
+          "blocks": 5,
+          "active_seats": 3
+        },
+        {
+          "mode": "learned-exploiter",
+          "blocks": 8,
+          "tables": 256,
+          "waves": 12,
+          "probe_waves": 32
+        },
+        {
+          "mode": "learned-exploiter",
+          "blocks": 2,
+          "active_seats": 6,
+          "tables": 256,
+          "waves": 12,
+          "probe_waves": 32
+        }
+      ],
+      "archive_every": 200,
+      "probe_lr": 0.0003
+    }
+  },
+  "myAI03_beat_examples": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+    "sha256": "3098bad5453486908bbbd88397be848fd71423f1278a60766f49182bae366b9f",
+    "policy": "/Users/samsamhq/Documents/waipoker/rl4/runs/beat-wai-examples/policy.npz",
+    "policy_sha256": "721a46a6f95e2a4e1df84c2e734fac4c7b9abf36e4062764ac723f58a95ebd37",
+    "checkpoint": "/Users/samsamhq/Documents/waipoker/rl4/runs/beat-wai-examples/checkpoint.pt",
+    "checkpoint_sha256": "5febe1a88e810059d1882663e80d79e833d52afee4c31ccdada5079ab18cd0f6",
+    "block": 1000,
+    "hands": 14433280,
+    "training_config": {
+      "tables": 4096,
+      "seats": 8,
+      "width": 128,
+      "seed": 173,
+      "lr": 5e-05,
+      "entropy": 0.01,
+      "blocks": 1000,
+      "waves": 4,
+      "save_every": 10,
+      "snapshot_interval": 256,
+      "example_fraction": 0.0625,
+      "snapshot_fraction": 0.125,
+      "adaptive_tables": 32,
+      "exploiter_sims": 8,
+      "coach_every": 100,
+      "eval_tables": 48,
+      "eval_waves": 32,
+      "eval_seed": 314159,
+      "coach_opponents": [
+        "snapshot",
+        "mixed_examples",
+        "bill_chen",
+        "phil_hellmuth",
+        "sklansky_and_malmuth",
+        "real_play_statistics",
+        "raise_by_big_blind_unless_raised",
+        "player_notes",
+        "exploiter"
+      ],
+      "eval_probe_tables": 32,
+      "eval_probe_waves": 32,
+      "curriculum": [
+        {
+          "mode": "examples",
+          "blocks": 8,
+          "opponents": [
+            "sklansky_and_malmuth"
+          ]
+        },
+        {
+          "mode": "examples",
+          "blocks": 8,
+          "opponents": [
+            "real_play_statistics"
+          ]
+        },
+        {
+          "mode": "examples",
+          "blocks": 5,
+          "opponents": [
+            "phil_hellmuth"
+          ]
+        },
+        {
+          "mode": "examples",
+          "blocks": 5,
+          "opponents": [
+            "bill_chen"
+          ]
+        },
+        {
+          "mode": "examples",
+          "blocks": 4,
+          "opponents": [
+            "raise_by_big_blind_unless_raised"
+          ]
+        },
+        {
+          "mode": "examples",
+          "blocks": 5,
+          "opponents": [
+            "sklansky_and_malmuth"
+          ],
+          "active_seats": 2
+        },
+        {
+          "mode": "examples",
+          "blocks": 5,
+          "opponents": [
+            "real_play_statistics"
+          ],
+          "active_seats": 2
+        },
+        {
+          "mode": "examples",
+          "blocks": 20
+        },
+        {
+          "mode": "player_notes",
+          "blocks": 5,
+          "tables": 128,
+          "waves": 32
+        },
+        {
+          "mode": "exploiter",
+          "blocks": 5,
+          "tables": 64,
+          "waves": 24,
+          "exploiter_sims": 64
+        },
+        {
+          "mode": "examples",
+          "blocks": 4,
+          "tables": 64,
+          "waves": 24,
+          "exploiter_sims": 32,
+          "opponents": [
+            "player_notes",
+            "exploiter",
+            "real_play_statistics",
+            "sklansky_and_malmuth"
+          ]
+        },
+        {
+          "mode": "frozen-snapshot",
+          "blocks": 10
+        },
+        {
+          "mode": "self-play",
+          "blocks": 16
+        }
+      ],
+      "archive_every": 100,
+      "probe_lr": 0.0003,
+      "eval_exploiter_sims": 48
+    }
+  },
+  "myAI03": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "sha256": "011694a76bda9c87d206b083d6bcd6a90c409d6317646200a4cd17ae6c2514fe",
+    "policy": "/Users/samsamhq/Documents/waipoker/rl4/runs/chain-20261123-014326/03-overnight/policy.npz",
+    "policy_sha256": "7ede565db7393806630927ea5e129c336f9a11f60775f71d7dc986e36df67fce",
+    "checkpoint": "/Users/samsamhq/Documents/waipoker/rl4/runs/chain-20261123-014326/03-overnight/checkpoint.pt",
+    "checkpoint_sha256": "9d2d8808c8d1ee313064a65f6e885c73504a6eefe038faf10edc01c5735ca423",
+    "block": 20000,
+    "hands": 551256064,
+    "training_config": {
+      "tables": 8192,
+      "seats": 8,
+      "width": 128,
+      "seed": 97,
+      "lr": 5e-05,
+      "entropy": 0.01,
+      "blocks": 20000,
+      "waves": 4,
+      "save_every": 10,
+      "snapshot_interval": 256,
+      "example_fraction": 0.0625,
+      "snapshot_fraction": 0.125,
+      "adaptive_tables": 32,
+      "exploiter_sims": 8,
+      "coach_every": 560,
+      "eval_tables": 64,
+      "eval_waves": 32,
+      "eval_seed": 314159,
+      "coach_opponents": [
+        "snapshot",
+        "myAIold",
+        "myAIold2",
+        "myAI",
+        "myAI2",
+        "learned-exploiter",
+        "mixed_examples",
+        "exploiter",
+        "player_notes"
+      ],
+      "eval_probe_tables": 32,
+      "eval_probe_waves": 32,
+      "curriculum": [
+        {
+          "mode": "self-play",
+          "blocks": 120
+        },
+        {
+          "mode": "snapshot-pool",
+          "blocks": 48
+        },
+        {
+          "mode": "learned-exploiter",
+          "blocks": 16,
+          "tables": 256,
+          "probe_waves": 32,
+          "waves": 12
+        },
+        {
+          "mode": "exploiter",
+          "blocks": 6,
+          "tables": 32,
+          "exploiter_sims": 16,
+          "waves": 24
+        },
+        {
+          "mode": "player_notes",
+          "blocks": 6,
+          "tables": 64,
+          "waves": 32
+        },
+        {
+          "mode": "examples",
+          "blocks": 4,
+          "opponents": [
+            "myAIold2",
+            "myAIold",
+            "myAI2",
+            "myAI"
+          ]
+        },
+        {
+          "mode": "self-play",
+          "blocks": 80
+        }
+      ],
+      "archive_every": 100,
+      "probe_lr": 0.0003
+    }
+  },
+  "myAI02": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI02.py",
+    "sha256": "8be2aa988ae0775fcbbc19d85e7d99067d38abfd71e1044deba89ee1f3af3832"
+  },
+  "myAI01": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI01.py",
+    "sha256": "1ce3ce4ae7632f0736fbdd9d2707e09ccd59428abc47dc754dd34304f8d9b22a"
+  },
+  "myAIkag": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+    "sha256": "015c60146a9f6125940c8c46146acd282a1125379d286cb948539e18d64eac7d"
+  },
+  "myAI": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "sha256": "cfa8bc26db4323f0dd2ff8786329812e749279921ef8f5b2e3a272f4206bfb1e"
+  },
+  "myAI2": {
+    "export": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+    "sha256": "efe894822b92fc027706c5a68914db524c9fa31e8803e6378900843699b4084c"
+  }
+}

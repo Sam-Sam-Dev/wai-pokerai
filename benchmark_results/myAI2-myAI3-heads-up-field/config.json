@@ -1,0 +1,34 @@
+{
+  "list": false,
+  "include": [
+    "myAI2",
+    "myAI3",
+    "myAI",
+    "myAI03",
+    "myAI03_examples80",
+    "myAI03_selfplay80",
+    "myAIkag",
+    "examples/bill_chen"
+  ],
+  "batches": 0,
+  "matches": 8,
+  "full_field": 0,
+  "duels": 24,
+  "table_size": 8,
+  "hands": 0,
+  "timeout": 1.0,
+  "workers": 6,
+  "seed": 831726407,
+  "out": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/myAI2-myAI3-heads-up-field",
+  "bots": {
+    "myAI2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+    "myAI3": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI3.py",
+    "myAI": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "myAI03": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "myAI03_examples80": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_examples80.py",
+    "myAI03_selfplay80": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_selfplay80.py",
+    "myAIkag": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+    "examples/bill_chen": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/bill_chen.py"
+  },
+  "planned_matches": 1344
+}

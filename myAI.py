@@ -1,17 +1,18 @@
-"""Equity/pot-odds bot for the WAI engine. Entry points: myAI and defaultAI.
+"""Larger V2 opponent-range equity bot (512 -> 256 -> 128). Entry points: myAI and defaultAI.
 
-Optional classifier: put opponent_best.pth beside this file, or set
-POKER_OPPONENT_MODEL to an opponent-v1 checkpoint. Without one, legal ranges
-use a soft Chen preflop prior. No SR4/SR5 binary checkpoint is compatible.
-The classifier architecture and 1,369 features match the opponent collector.
-Raises assume all live opponents call what they can: no invented fold equity.
-No files are written, and the existing myAI bot and engine are not imported.
+Standalone feature implementation matches the v2 collector: 19 classes,
+1,940 inputs, four street probability blocks, three revealed-hand contexts.
+Loads opponent_best_3.pth beside this file; override POKER_OPPONENT_MODEL.
+Optional full board cache via POKER_BOARD_CACHE (folder containing metadata.json).
+Preserves myAI.py's simulations, action rules, 85/15 range blend and PHH logging.
+Absent checkpoint: Chen heuristic ranges. Incompatible checkpoints raise errors.
 """
 from collections import Counter, OrderedDict
 from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 import hashlib
+import json
 import math
 import os
 import random
@@ -24,14 +25,23 @@ from poker.card import Rank, Suit
 from poker.game_state import GameState
 from poker.player import Blind
 
-CLASSES = ('high_card', 'pair', 'two_pair', 'three_of_a_kind', 'straight',
-           'flush', 'full_house', 'four_of_a_kind', 'straight_flush', 'royal_flush')
+BASE_CLASSES = ('high_card', 'pair', 'two_pair', 'three_of_a_kind', 'straight',
+                'flush', 'full_house', 'four_of_a_kind', 'straight_flush', 'royal_flush')
+CLASSES = tuple(f'{name}_{strength}' for name in BASE_CLASSES[:-1]
+                for strength in ('weak', 'strong')) + ('royal_flush',)
+SCHEMA = 'opponent-v2'
+DECK = tuple(r+s for r in '23456789TJQKA' for s in 'shdc')
+EVALUATOR = treys.Evaluator()
+# Inclusive Treys score ranges in ascending category order. Lower is stronger.
+SCORE_RANGES = ((6186, 7462), (3326, 6185), (2468, 3325), (1610, 2467),
+                (1600, 1609), (323, 1599), (167, 322), (11, 166), (2, 10))
+
 DECK = tuple(r+s for r in '23456789TJQKA' for s in 'shdc')
 CARD_INDEX = {card: i for i, card in enumerate(DECK)}
 TREYS = tuple(treys.Card.new(card) for card in DECK)
 RANK_TEXT = dict(zip(Rank, '23456789TJQKA'))
 SUIT_TEXT = dict(zip(Suit, 'shdc'))
-BASE_SIZE, SLOT_SIZE, INPUT_SIZE = 295, 358, 1369
+BASE_SIZE, SLOT_SIZE, INPUT_SIZE = 431, 503, 1940
 SIMULATIONS = 320
 DECISION_SECONDS = 0.65  # Leave room inside the engine's one-second alarm.
 EVALUATOR = treys.Evaluator()
@@ -41,44 +51,249 @@ def card_text(card):
     return RANK_TEXT[card.rank] + SUIT_TEXT[card.suit]
 
 
-def _straight(mask):
-    return bool(mask & (mask >> 1) & (mask >> 2) & (mask >> 3) & (mask >> 4)
-                or mask & 0x100F == 0x100F)
+# Completed hands are delivered on our next turn through previous_hands.
+import fcntl
+import hashlib
+import json
+import os
+import uuid
+
+_HAND_LOG = Path(os.environ.get('POKER_HAND_LOG',
+                 str(Path(__file__).with_name('hand_logs') / 'myAI3.phhs')))
+_log_session = uuid.uuid4().hex
+_logged_hands = set()
+_observed_hands = {}
+
+def log_completed_hands(state: GameState) -> None:
+    """Append delivered HandRecords as PHH, preserving unknown hole cards."""
+    observer = state.my_player.id
+    for hand in state.previous_hands:
+        # Rotate physical seats to the PHH convention without changing ids.
+        first_blind = Blind.BIG if len(hand.players) == 2 else Blind.SMALL
+        first = next(i for i, player in enumerate(hand.players) if player.blind is first_blind)
+        players = hand.players[first:] + hand.players[:first]
+        seats = {player.id: i+1 for i, player in enumerate(players)}
+        signature = (_log_session, hand.number, tuple(seats),
+                     tuple(hand.actions), tuple(map(card_text, hand.board)))
+        hand_id = hashlib.sha256(repr(signature).encode()).hexdigest()
+        if hand_id in _logged_hands:
+            continue
+        known = {player_id: ''.join(sorted(map(card_text, cards)))
+                 for player_id, cards in hand.shown.items()}
+        # Save our own privately observed cards even when we folded or mucked.
+        observed = _observed_hands.get(observer)
+        if observed is not None:
+            player_ids, actions, board, cards = observed
+            if (player_ids == frozenset(seats)
+                    and list(actions) == hand.actions[:len(actions)]
+                    and board.issubset(hand.board)):
+                known[observer] = cards
+                del _observed_hands[observer]
+        actions = [f'd dh p{seats[player.id]} {known.get(player.id, "????")}'
+                   for player in players]
+        board = ''.join(map(card_text, hand.board))
+        dealt_street = 0
+        for action in hand.actions:
+            while dealt_street < action.street:
+                dealt_street += 1
+                cards = board[:6] if dealt_street == 1 else board[2*dealt_street+2:2*dealt_street+4]
+                actions.append(f'd db {cards}')
+            player = f'p{seats[action.id]}'
+            if action.kind is Action.Kind.RAISE:
+                actions.append(f'{player} cbr {action.chips_bet}')
+            elif action.kind is Action.Kind.FOLD:
+                actions.append(f'{player} f')
+            else:
+                actions.append(f'{player} cc')
+        # All-in runouts may deal streets with no subsequent player actions.
+        final_street = max(0, len(hand.board)-2)
+        while dealt_street < final_street:
+            dealt_street += 1
+            cards = board[:6] if dealt_street == 1 else board[2*dealt_street+2:2*dealt_street+4]
+            actions.append(f'd db {cards}')
+        for player_id in hand.shown:
+            actions.append(f'p{seats[player_id]} sm {known[player_id]}')
+        winnings = [hand.won.get(player.id, 0) for player in players]
+        finishing = [player.chips_in_stack for player in players]
+        # chips_bet in a HandRecord includes every street and the ante,
+        # with uncalled bets already returned by the engine.
+        starting = [player.chips_in_stack + player.chips_bet - winnings[i]
+                    for i, player in enumerate(players)]
+        data = {
+            'variant': 'NT',
+            'ante_trimming_status': False,
+            'antes': [hand.ante]*len(players),
+            'blinds_or_straddles': [hand.small_blind, hand.big_blind]+[0]*(len(players)-2),
+            'min_bet': hand.big_blind,
+            'starting_stacks': starting,
+            'actions': actions,
+            'players': [str(player.id) for player in players],
+            'finishing_stacks': finishing,
+            'winnings': winnings,
+            'venue': 'WarwickAI poker-comp',
+            'hand': hand_id,
+            '_log_session': _log_session,
+            '_observer_id': str(observer),
+        }
+        # JSON scalar/list syntax here is also valid TOML. Each unique table
+        # is one hand, as expected by HandHistory.load_all in scwipt.py.
+        record = '\n[h_'+hand_id+']\n'
+        record += '\n'.join(f'{key} = {json.dumps(value)}' for key, value in data.items())+'\n'
+        _HAND_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with _HAND_LOG.open('a', encoding='utf-8') as output:
+            # Multiple poker test processes can safely append to one file.
+            fcntl.flock(output.fileno(), fcntl.LOCK_EX)
+            output.write(record)
+            output.flush()
+        _logged_hands.add(hand_id)
+    _observed_hands[observer] = (
+        frozenset(player.id for player in state.players), tuple(state.history),
+        frozenset(state.community_cards),
+        ''.join(sorted(map(card_text, state.my_player.hole_cards))),
+    )
+
+
+def cards(text):
+    result = [text[i:i+2] for i in range(0, len(text), 2)]
+    if len(text) % 2 or len(set(result)) != len(result) or any(c not in DECK for c in result):
+        raise ValueError('Invalid or concealed cards')
+    return result
+
+
+def _v2_category(hole, board):
+    combined = cards(hole + board)
+    if len(hole) != 4 or len(board) not in (0, 6, 8, 10):
+        raise ValueError('Expected two hole cards and preflop/flop/turn/river')
+    if not board:
+        ranks = ['23456789TJQKA'.index(c[0]) + 2 for c in combined]
+        # Preflop made hands: pairs 88+ and high cards J-high+ are strong.
+        base = int(ranks[0] == ranks[1])
+        return 2*base + int(max(ranks) >= (8 if base else 11))
+    score = EVALUATOR.evaluate([treys.Card.new(c) for c in combined[2:]],
+                               [treys.Card.new(c) for c in combined[:2]])
+    if score == 1:
+        return len(CLASSES)-1
+    base = min(9-EVALUATOR.get_rank_class(score), 8)
+    low, high = SCORE_RANGES[base]
+    return 2*base + int(score <= (low+high)//2)
+
+
+class FullBoardCache:
+    """Memory-mapped exact counts; one row for every unordered board."""
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        metadata = json.loads((self.folder/'metadata.json').read_text())
+        if (metadata.get('schema') != SCHEMA or metadata.get('classes') != list(CLASSES)
+                or metadata.get('deck') != list(DECK)
+                or metadata.get('score_ranges') != [list(r) for r in SCORE_RANGES]
+                or metadata.get('format') != 'lexicographic-DECK-combinations-uint16-le-v1'):
+            raise ValueError('Incompatible full board cache')
+        self.tables = {}
+        for k in metadata['completed']:
+            path = self.folder/f'counts_{k}.bin'
+            shape = (math.comb(52,k), len(CLASSES))
+            if path.stat().st_size != math.prod(shape)*2:
+                raise ValueError(f'Incomplete board cache: {path}')
+            self.tables[k] = np.memmap(path, dtype='<u2', mode='r', shape=shape)
+        self.preflop = tuple(metadata['preflop_probabilities'])
+        if len(self.preflop) != len(CLASSES) or not math.isclose(sum(self.preflop), 1.):
+            raise ValueError('Invalid preflop cache')
+
+    def counts(self, board):
+        parsed = cards(board)
+        k = len(parsed)
+        if k not in (3,4,5):
+            raise ValueError('Expected flop/turn/river')
+        if k not in self.tables:
+            return None
+        indices = sorted(DECK.index(c) for c in parsed)
+        index, previous = 0, -1
+        for i, current in enumerate(indices):
+            index += math.comb(51-previous,k-i)-math.comb(52-current,k-i)
+            previous = current
+        return self.tables[k][index]
+
+    def odds(self, board):
+        if not board:
+            return self.preflop
+        counts = self.counts(board)
+        if counts is None:
+            return None
+        total = math.comb(52-len(board)//2,2)
+        return tuple(int(n)/total for n in counts)
+
+
+# Optional precomputed counts; bot remains usable without this external table.
+_CACHE_DEFAULT = Path(__file__).resolve().parent.parent/'phh-dataset-main'/'datasets'/'board_cache_v2_full'
+BOARD_CACHE_PATH = Path(os.environ.get('POKER_BOARD_CACHE', str(_CACHE_DEFAULT)))
+_FULL_BOARD_CACHE = FullBoardCache(BOARD_CACHE_PATH) if (BOARD_CACHE_PATH/'metadata.json').exists() else None
 
 
 def _category(indices):
-    counts, suits, mask = [0]*13, [0]*4, 0
-    for index in indices:
-        rank, suit = divmod(index, 4)
-        counts[rank] += 1
-        suits[suit] |= 1 << rank
-        mask |= 1 << rank
-    for suited in suits:
-        if suited.bit_count() >= 5:
-            if _straight(suited):
-                return 9 if suited & 0x1F00 == 0x1F00 else 8
-            return 5
-    groups = sorted(counts, reverse=True)
-    if groups[0] == 4:
-        return 7
-    if groups[0] == 3 and groups[1] >= 2:
-        return 6
-    if _straight(mask):
-        return 4
-    if groups[0] == 3:
-        return 3
-    if groups[0] == 2:
-        return 2 if groups[1] == 2 else 1
-    return 0
+    return _v2_category(''.join(DECK[i] for i in indices[-2:]),
+                        ''.join(DECK[i] for i in indices[:-2]))
+
+
+@lru_cache(maxsize=8192)
+def _board_odds(board):
+    if _FULL_BOARD_CACHE is not None:
+        odds = _FULL_BOARD_CACHE.odds(board)
+        if odds is not None:
+            return odds
+    return board_holdings(tuple(sorted(CARD_INDEX[c] for c in cards(board))))[3]
+
+
+def board_odds(board):
+    return _board_odds(''.join(sorted(cards(board))))
+
+
+ROUND_SIZE = 1 + 2*len(CLASSES)
+
+def round_features(board):
+    """Four [available, possible classes, class probabilities] blocks.
+
+    Prefix boards preserve deal order. No future board cards are used for an
+    earlier street, even when constructing a completed historical record.
+    """
+    cards(board)
+    if len(board) not in (0, 6, 8, 10):
+        raise ValueError('Expected preflop/flop/turn/river')
+    result = []
+    for length in (0, 6, 8, 10):
+        if length <= len(board):
+            odds = board_odds(board[:length])
+            result += [1.] + [float(p > 0) for p in odds] + list(odds)
+        else:
+            result += [0.]*ROUND_SIZE
+    return result
+
+def _v2_public_features(street, target, stacks, remaining, bets, folded, blinds,
+                    pot, board, summaries, bb):
+    n = len(stacks)
+    pad = lambda values: list(values) + [0.]*(8-n)
+    visible = set(cards(board))
+    features = ([float(i == street) for i in range(4)]
+                + [float(i == target) for i in range(8)]
+                + [float(i < n) for i in range(8)]
+                + pad(s/bb for s in stacks) + pad(s/bb for s in remaining)
+                + pad(s/bb for s in bets) + pad(map(float, folded))
+                + pad(abs(b)/bb for b in blinds)
+                + [pot/bb, max(0., max(bets)-bets[target])/bb, n/8]
+                + [float(c in visible) for c in DECK]
+                + round_features(board)
+                + summaries.reshape(-1).tolist())
+    if len(features) != BASE_SIZE or not all(math.isfinite(v) for v in features):
+        raise ValueError('Invalid public features')
+    return features
 
 
 @lru_cache(maxsize=128)
 def board_holdings(board):
     """All board-legal pairs, category counts, and board-only priors."""
     remaining = [i for i in range(52) if i not in board]
-    pairs, labels, counts = [], [], [0]*10
+    pairs, labels, counts = [], [], [0]*len(CLASSES)
     for a, b in combinations(remaining, 2):
-        label = _category((*board, a, b)) if board else 0
+        label = _category((*board, a, b))
         pairs.append((a, b))
         labels.append(label)
         counts[label] += 1
@@ -192,22 +407,9 @@ def _starting_stacks(state, players):
 def _public(players, stacks, blinds, ante, actions, street, board, target, bb, finish=False):
     remaining, bets, folded, paid, summaries = _replay(
         players, stacks, blinds, ante, actions, street, bb, finish)
-    n = len(players)
-    pad = lambda values: list(values)+[0.]*(8-n)
-    odds = board_holdings(tuple(sorted(board)))[3]
-    features = ([float(i == street) for i in range(4)]
-                + [float(i == target) for i in range(8)]
-                + [float(i < n) for i in range(8)]
-                + pad(s/bb for s in stacks) + pad(r/bb for r in remaining)
-                + pad(b/bb for b in bets) + pad(map(float, folded))
-                + pad(b/bb for b in blinds)
-                + [sum(paid)/bb, max(0., max(bets)-bets[target])/bb, n/8]
-                + [float(i in board) for i in range(52)]
-                + [float(p > 0) for p in odds] + list(odds)
-                + summaries.reshape(-1).tolist())
-    if len(features) != BASE_SIZE:
-        raise ValueError('Opponent feature layout mismatch')
-    return features
+    return _v2_public_features(street, target, stacks, remaining, bets, folded,
+                               blinds, sum(paid), ''.join(DECK[i] for i in board),
+                               summaries, bb)
 
 
 def _context(public, previous):
@@ -219,19 +421,24 @@ def _context(public, previous):
 
 _MODEL, _MEAN, _STD = None, None, None
 MODEL_PATH = Path(os.environ.get('POKER_OPPONENT_MODEL',
-                                str(Path(__file__).with_name('opponent_best.pth'))))
+                                str(Path(__file__).with_name('opponent_best_3.pth'))))
 MODEL_STATUS = 'No checkpoint: using Chen-weighted legal ranges'
 if MODEL_PATH.is_file():
     import torch
     from torch import nn
     torch.set_num_threads(1)
     checkpoint = torch.load(MODEL_PATH, map_location='cpu', weights_only=True)
-    if (checkpoint.get('schema') != 'opponent-v1'
+    if (checkpoint.get('schema') != 'opponent-v2'
             or checkpoint.get('input_features') != INPUT_SIZE
             or tuple(checkpoint.get('classes', ())) != CLASSES):
-        raise ValueError('Expected an opponent-v1 ten-class checkpoint, not an SR4/SR5 model')
-    _MODEL = nn.Sequential(nn.Linear(INPUT_SIZE, 256), nn.ReLU(), nn.Dropout(.15),
-                           nn.Linear(256, 128), nn.ReLU(), nn.Dropout(.15), nn.Linear(128, 10))
+        raise ValueError('Expected an opponent-v2 19-class / 1940-feature checkpoint')
+    if (checkpoint.get('hidden_sizes', [512,256,128]) != [512,256,128]
+            or tuple(checkpoint['model_state_dict']['0.weight'].shape) != (512,INPUT_SIZE)):
+        raise ValueError('myAI3 requires the 512/256/128 checkpoint; retrain with train_opponent_model.py')
+    _MODEL = nn.Sequential(nn.Linear(INPUT_SIZE, 512), nn.ReLU(), nn.Dropout(.15),
+                           nn.Linear(512, 256), nn.ReLU(), nn.Dropout(.15),
+                           nn.Linear(256, 128), nn.ReLU(), nn.Dropout(.15),
+                           nn.Linear(128, len(CLASSES)))
     _MODEL.load_state_dict(checkpoint['model_state_dict'])
     _MODEL.eval()
     _MEAN, _STD = checkpoint['mean'].float(), checkpoint['std'].float()
@@ -249,6 +456,7 @@ class Memory:
         self.hand_key = None
         self.latest_hand = 0
         self.ranges = {}
+        self.ordered_board = ()
         self.last_decision = {}
 
 
@@ -269,9 +477,9 @@ def _learn(state, memory, deadline):
         players = _ordered(record.players)
         stacks = [p.chips_in_stack+p.chips_bet-record.won.get(p.id, 0) for p in players]
         blinds = _blinds(players, record.small_blind, record.big_blind)
-        board = tuple(sorted(CARD_INDEX[card_text(c)] for c in record.board))
-        if len(board) >= 3 and 2 <= len(players) <= 8:
-            street = len(board)-2
+        board = tuple(CARD_INDEX[card_text(c)] for c in record.board)
+        if len(board) in (0,3,4,5) and 2 <= len(players) <= 8:
+            street = max(0,len(board)-2)
             for target, player in enumerate(players):
                 if player.id not in record.shown:
                     continue
@@ -279,7 +487,7 @@ def _learn(state, memory, deadline):
                 public = _public(players, stacks, blinds, record.ante, record.actions,
                                  street, board, target, record.big_blind, finish=True)
                 label = _category((*board, *hole))
-                previous = public + [float(i in hole) for i in range(52)] + [float(i == label) for i in range(10)]
+                previous = public + [float(i in hole) for i in range(52)] + [float(i == label) for i in range(len(CLASSES))]
                 memory.history.setdefault(player.id, []).append(previous)
                 memory.history[player.id] = memory.history[player.id][-3:]
         memory.seen[signature] = None
@@ -310,11 +518,11 @@ def opponent_ranges(state, opponents, memory, board, hole):
                      if state.history[i].id == opponent.id), None)
         action_key = tuple(state.history[:last+1]) if last is not None else ()
         saved = memory.ranges.get(opponent.id)
-        if (board and _MODEL is not None and last is not None
+        if (_MODEL is not None and memory.ordered_board is not None and last is not None
                 and state.history[last].street == street
                 and (saved is None or saved[0] != (board, action_key))):
             public = _public(players, stacks, blinds, state.ante, state.history[:last+1],
-                             street, board, seats[opponent.id], state.big_blind)
+                             street, memory.ordered_board, seats[opponent.id], state.big_blind)
             features = _context(public, memory.history.get(opponent.id, []))
             with torch.inference_mode():
                 tensor = torch.tensor(features, dtype=torch.float32)
@@ -447,6 +655,28 @@ def estimate_actions(state, memory, deadline):
     return estimates, count
 
 
+def _observe_board(memory, current_cards):
+    """GameState exposes a set: recover street prefixes from successive turns.
+
+    Sorting a whole river board would fabricate its flop/turn. If first attached
+    mid-hand without those observations, use carried/heuristic ranges until a
+    fresh hand instead of feeding invented prefixes to the classifier.
+    """
+    current = {CARD_INDEX[card_text(c)] for c in current_cards}
+    previous = memory.ordered_board
+    if not current:
+        memory.ordered_board = ()
+    elif len(current) == 3:
+        memory.ordered_board = tuple(sorted(current))
+    elif previous is not None and set(previous) == current:
+        return
+    elif (previous is not None and len(previous) >= 3
+          and len(current) == len(previous)+1 and set(previous) < current):
+        memory.ordered_board = previous + tuple(current-set(previous))
+    else:
+        memory.ordered_board = None
+
+
 def defaultAI(state: GameState) -> Action:
     to_call = max(p.chips_bet for p in state.players)-state.my_player.chips_bet
     return Action.check() if to_call <= 0 else Action.fold()
@@ -454,6 +684,7 @@ def defaultAI(state: GameState) -> Action:
 
 def myAI(state: GameState) -> Action:
     start = time.perf_counter()
+    #log_completed_hands(state)
     hero_id = state.my_player.id
     memory = _MEMORIES.setdefault(hero_id, Memory())
     _MEMORIES.move_to_end(hero_id)
@@ -470,9 +701,11 @@ def myAI(state: GameState) -> Action:
     history = tuple(state.history)
     if old_key is None or old_key[0] != key or history[:len(old_key[1])] != old_key[1]:
         memory.ranges.clear()
+        memory.ordered_board = ()
     memory.hand_key = (key, history)
     if not 2 <= len(state.players) <= 8 or len(state.community_cards) not in (0, 3, 4, 5):
         return defaultAI(state)
+    _observe_board(memory, state.community_cards)
     estimates, count = estimate_actions(state, memory, start+DECISION_SECONDS)
     memory.last_decision = dict(simulations=count, actions=estimates, model=MODEL_STATUS)
     if not estimates:

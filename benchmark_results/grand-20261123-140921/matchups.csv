@@ -1,0 +1,13 @@
+suite,bot,opponent,shared_matches,finished_ahead,ahead_pct
+heads-up,myAI03,myAI03_mc,200,112,56.0
+heads-up,myAI03,myAI2,200,64,32.0
+heads-up,myAI03,myAI2_no_mc,200,145,72.5
+heads-up,myAI03_mc,myAI03,200,88,44.0
+heads-up,myAI03_mc,myAI2,200,97,48.5
+heads-up,myAI03_mc,myAI2_no_mc,200,123,61.5
+heads-up,myAI2,myAI03,200,136,68.0
+heads-up,myAI2,myAI03_mc,200,103,51.5
+heads-up,myAI2,myAI2_no_mc,200,133,66.5
+heads-up,myAI2_no_mc,myAI03,200,55,27.5
+heads-up,myAI2_no_mc,myAI03_mc,200,77,38.5
+heads-up,myAI2_no_mc,myAI2,200,67,33.5

@@ -35,6 +35,11 @@ def state(hole=('As', 'Ks'), board=('Qs', 'Js', 'Ts', '2h', '3d'), bet=0, stack=
 class EquityBotTests(unittest.TestCase):
     def setUp(self):
         bot._MEMORIES.clear()
+        self.logs = tempfile.TemporaryDirectory()
+        self.addCleanup(self.logs.cleanup)
+        self.log_patch = patch.object(bot, '_HAND_LOG', Path(self.logs.name)/'hands.phhs')
+        self.log_patch.start()
+        self.addCleanup(self.log_patch.stop)
         self.model = patch.object(bot, '_MODEL', None)
         self.model.start()
         self.addCleanup(self.model.stop)
@@ -129,24 +134,25 @@ class EquityBotTests(unittest.TestCase):
     def test_checkpoint_loading_and_context_feature_input(self):
         import torch
         from torch import nn
-        model = nn.Sequential(nn.Linear(1369, 256), nn.ReLU(), nn.Dropout(.15),
-                              nn.Linear(256, 128), nn.ReLU(), nn.Dropout(.15), nn.Linear(128, 10))
+        model = nn.Sequential(nn.Linear(1940, 256), nn.ReLU(), nn.Dropout(.15),
+                              nn.Linear(256, 128), nn.ReLU(), nn.Dropout(.15), nn.Linear(128, 19))
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'opponent.pth'
-            torch.save(dict(schema='opponent-v1', classes=list(bot.CLASSES), input_features=1369,
-                            model_state_dict=model.state_dict(), mean=torch.zeros(1369),
-                            std=torch.ones(1369)), path)
+            torch.save(dict(schema='opponent-v2', classes=list(bot.CLASSES), input_features=1940,
+                            model_state_dict=model.state_dict(), mean=torch.zeros(1940),
+                            std=torch.ones(1940)), path)
             with patch.dict(os.environ, POKER_OPPONENT_MODEL=str(path)):
                 spec = importlib.util.spec_from_file_location('equity_with_model', ROOT/'myAI2.py')
                 loaded = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(loaded)
             self.assertIsNotNone(loaded._MODEL)
-            s = state(bet=10)
-            s.history = [HandAction(id=2, street=3, kind=Action.Kind.RAISE, chips_bet=10)]
-            action = loaded.myAI(s)
+            s = state(board=('Qs','Js','Ts'), bet=10)
+            s.history = [HandAction(id=2, street=1, kind=Action.Kind.RAISE, chips_bet=10)]
+            with patch.object(loaded, '_HAND_LOG', Path(directory)/'hands.phhs'):
+                action = loaded.myAI(s)
             self.assertIsInstance(action, Action)
             self.assertIn(2, loaded._MEMORIES[1].ranges)
-            self.assertEqual(len(loaded._MEAN), 1369)
+            self.assertEqual(len(loaded._MEAN), 1940)
 
 
 if __name__ == '__main__':

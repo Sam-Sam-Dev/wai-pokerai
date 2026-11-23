@@ -1,0 +1,34 @@
+{
+  "list": false,
+  "include": [
+    "myAI01",
+    "myAI02",
+    "myAI03",
+    "myAIkag",
+    "myAI",
+    "myAI2",
+    "myAI3",
+    "examples/exploiter"
+  ],
+  "batches": 0,
+  "matches": 8,
+  "full_field": 0,
+  "duels": 100,
+  "table_size": 8,
+  "hands": 0,
+  "timeout": 1.0,
+  "workers": 6,
+  "seed": 20261123,
+  "out": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/grand-20261123-135359",
+  "bots": {
+    "myAI01": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI01.py",
+    "myAI02": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI02.py",
+    "myAI03": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "myAIkag": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+    "myAI": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "myAI2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+    "myAI3": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI3.py",
+    "examples/exploiter": "/Users/samsamhq/Documents/waipoker/wai-pokerai/examples/exploiter.py"
+  },
+  "planned_matches": 5600
+}

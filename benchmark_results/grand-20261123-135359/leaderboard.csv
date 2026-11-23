@@ -1,0 +1,9 @@
+suite,bot,appearances,wins,win_pct,mean_finish_percentile,mean_peak_chips,mean_wai_score,bad_actions
+heads-up,myAI2,1400,859.0,61.36,61.36,333.57,349.7,0
+heads-up,myAI,1400,811.0,57.93,57.93,328.49,344.29,0
+heads-up,myAI3,1400,807.0,57.64,57.64,326.81,342.57,0
+heads-up,myAI03,1400,670.0,47.86,47.86,312.19,326.98,0
+heads-up,myAIkag,1400,634.0,45.29,45.29,309.34,323.87,0
+heads-up,myAI01,1400,628.0,44.86,44.86,304.28,318.77,0
+heads-up,myAI02,1400,628.0,44.86,44.86,303.88,318.36,0
+heads-up,examples/exploiter,1400,563.0,40.21,40.21,295.36,309.38,0

@@ -1,0 +1,17 @@
+suite,bot,appearances,wins,win_pct,mean_finish_percentile,mean_peak_chips,mean_wai_score,bad_actions
+full-field,myAI,48,11.0,22.92,57.74,657.29,707.71,0
+full-field,myAI2,48,11.0,22.92,52.38,646.81,693.48,0
+full-field,myAI03,48,7.0,14.58,63.99,598.77,653.56,0
+full-field,myAI03_generalize,48,7.0,14.58,51.19,548.19,594.02,0
+full-field,myAI01,48,4.0,8.33,39.88,502.58,540.5,0
+full-field,myAIkag,48,3.0,6.25,65.48,462.12,517.96,0
+full-field,myAI03_beat_examples,48,3.0,6.25,40.77,469.69,508.23,0
+full-field,myAI02,48,2.0,4.17,28.57,433.52,463.52,0
+heads-up,myAI,56,31.0,55.36,55.36,333.68,349.21,0
+heads-up,myAI02,56,31.0,55.36,55.36,325.91,341.45,0
+heads-up,myAI2,56,30.0,53.57,53.57,319.39,334.75,0
+heads-up,myAI03,56,28.0,50.0,50.0,314.64,329.64,0
+heads-up,myAIkag,56,27.0,48.21,48.21,314.95,329.77,0
+heads-up,myAI03_beat_examples,56,26.0,46.43,46.43,303.62,318.27,0
+heads-up,myAI03_generalize,56,26.0,46.43,46.43,307.2,321.84,0
+heads-up,myAI01,56,25.0,44.64,44.64,308.12,322.59,0
