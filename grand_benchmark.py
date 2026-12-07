@@ -5,6 +5,7 @@ import ast
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
+from functools import partial
 from itertools import combinations
 import csv
 import json
@@ -16,7 +17,7 @@ import random
 import sys
 import time
 
-from poker.internals.poker import load_ais
+from poker.internals.poker import load_ais, load_rules, parse_blinds, positive
 from poker.internals.rules import Rules
 from poker.internals.tournament import Tournament
 
@@ -77,7 +78,7 @@ def load_bot(name, path):
     return load_ais([f'{name}={path}'], least=1)[0]
 
 
-def run_match(job):
+def run_match(job, *, rules=None):
     suite, batch, seed, names, paths, table_size, hands, timeout = job
     # Individual tournament IDs are randomized. Clear persistent bot-local
     # notes between matches by loading fresh functions for every tournament.
@@ -89,10 +90,11 @@ def run_match(job):
             import numpy as np
             if isinstance(namespace['RNG'], np.random.Generator):
                 namespace['RNG'] = np.random.default_rng([seed, index])
-    rules = Rules()
-    rules.hands = hands
-    rules.timeout = timeout
-    rules.check()
+    if rules is None:
+        rules = Rules()
+        rules.hands = hands
+        rules.timeout = timeout
+        rules.check()
     game = Tournament(ais=ais, rules=rules, seed=seed, table_size=table_size)
     game.play()
     return dict(suite=suite, batch=batch, seed=seed, lineup=names,
@@ -182,8 +184,11 @@ def main():
     parser.add_argument('--full-field', type=int, default=12, help='All-bot tournament count')
     parser.add_argument('--duels', type=int, default=0, help='Seat-swapped deal pairs per bot pairing')
     parser.add_argument('--table-size', type=int, default=8)
-    parser.add_argument('--hands', type=int, default=0, help='Maximum hands per table, 0 uses full matches')
-    parser.add_argument('--timeout', type=float, default=1.0, help='Seconds per action')
+    parser.add_argument('--rules', metavar='FILE', help='WAI rules YAML overrides, including antes and blind levels')
+    parser.add_argument('--stack', type=positive, help='Starting chips per bot')
+    parser.add_argument('--blinds', type=parse_blinds, metavar='SMALL/BIG', help='Opening blinds, for example 10/20')
+    parser.add_argument('--hands', type=int, help='Maximum hands per table, 0 uses full matches')
+    parser.add_argument('--timeout', type=float, help='Seconds per action')
     parser.add_argument('--workers', type=int, default=min(os.cpu_count() or 1, 6))
     parser.add_argument('--seed', type=int, default=20261123)
     parser.add_argument('--out', type=Path)
@@ -199,8 +204,9 @@ def main():
         bots = {name:bots[name] for name in dict.fromkeys(args.include)}
     if len(bots)<2 or not 3<=args.table_size<=8 or args.matches<1 or args.workers<1:
         parser.error('Use at least two bots, a table size of 3–8, and positive matches/workers.')
-    if min(args.batches,args.full_field,args.duels,args.hands,args.timeout)<0:
-        parser.error('Match counts, hand limit, and timeout must be nonnegative.')
+    if min(args.batches,args.full_field,args.duels)<0:
+        parser.error('Match counts must be nonnegative.')
+    rules = load_rules(args)
     schedule = plan(list(bots),args.batches,args.matches,args.full_field,args.duels,args.table_size,args.seed)
     if not schedule:
         parser.error('Enable at least one benchmark suite.')
@@ -210,7 +216,10 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     paths = {name:str(path) for name,path in bots.items()}
     (out/'config.json').write_text(json.dumps(dict(vars(args),out=str(out),bots=paths,
-                                                 planned_matches=len(schedule)),indent=2))
+                                                 planned_matches=len(schedule),
+                                                 hands=rules.hands,timeout=rules.timeout,stack=rules.stack,
+                                                 blinds=(rules.small_blind,rules.big_blind),
+                                                 effective_rules=vars(rules)),indent=2))
     started = time.monotonic()
     rows = []
     with ProcessPoolExecutor(max_workers=args.workers, mp_context=multiprocessing.get_context('spawn'),
@@ -218,11 +227,11 @@ def main():
         for status in pool.map(preflight, paths.items(), chunksize=1):
             if status:
                 parser.error(status)
-        jobs = ((*match,paths,args.table_size,args.hands,args.timeout) for match in schedule)
+        jobs = ((*match,paths,args.table_size,rules.hands,rules.timeout) for match in schedule)
         print(f'{len(paths)} bots | {len(schedule)} matches | {args.workers} workers | {out}',flush=True)
         with (out/'matches.jsonl').open('w', buffering=1) as raw:
             try:
-                for result in pool.map(run_match,jobs,chunksize=1):
+                for result in pool.map(partial(run_match, rules=rules),jobs,chunksize=1):
                     rows.append(result)
                     print(json.dumps(result), file=raw)
                     if len(rows)%10==0 or len(rows)==len(schedule):

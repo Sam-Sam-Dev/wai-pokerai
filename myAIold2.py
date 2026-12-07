@@ -59,6 +59,7 @@ all_in = 0
 # Loaded once when the competition program imports this bot.
 from pathlib import Path
 import math
+import os
 import torch
 from torch import nn
 import treys
@@ -67,10 +68,18 @@ from hand_categories import hand_category_probabilities
 
 # SR4 (active). To use SR5, comment out this checkpoint and architecture,
 # then uncomment both SR5 alternatives below and the feature call in myAI.
-_checkpoint = torch.load(Path(__file__).with_name('model_best_binary_sr4.pth'),
+_checkpoint_path = os.environ.get('POKER_SR4_MODEL') or Path(__file__).with_name('model_best_binary_sr4.pth')
+_checkpoint = torch.load(_checkpoint_path,
                          map_location='cpu', weights_only=True)
-_model = nn.Sequential(nn.Linear(155, 64), nn.ReLU(), nn.Linear(64, 32),
-                       nn.ReLU(), nn.Linear(32, 1))
+_chip_scale = _checkpoint.get('chip_scale', 'stack-share')
+if (_checkpoint.get('input_features', 155) != 155
+        or _chip_scale not in ('stack-share', 'big-blind')):
+    raise ValueError('Expected a 155-input SR4 checkpoint with a supported chip scale')
+_layers, _size = [], 155
+for _width in _checkpoint.get('hidden_sizes', (64, 32)):
+    _layers.extend((nn.Linear(_size, _width), nn.ReLU()))
+    _size = _width
+_model = nn.Sequential(*_layers, nn.Linear(_size, 1))
 # SR5: replace this filename with your checkpoint trained on 164 inputs.
 # _checkpoint = torch.load(Path(__file__).with_name('model_best_sr5.pth'),
 #                          map_location='cpu', weights_only=True)
@@ -82,7 +91,7 @@ _mean, _std = _checkpoint['mean'], _checkpoint['std']
 _evaluator = treys.Evaluator()
 
 
-def generate_features(state: GameState) -> list[float]:
+def generate_features(state: GameState, *, chip_scale='stack-share') -> list[float]:
     """155 SR4 inputs at the latest completed-street/current-board boundary.
 
     Deliberately reproduces the training serializer's cumulative bets, pot,
@@ -123,6 +132,11 @@ def generate_features(state: GameState) -> list[float]:
     total = sum(stacks)
     if total <= 0:
         raise ValueError('Invalid starting chip total')
+    if chip_scale not in ('stack-share', 'big-blind'):
+        raise ValueError(f'Unknown chip scale: {chip_scale}')
+    denominator = state.big_blind if chip_scale == 'big-blind' else total
+    if denominator <= 0:
+        raise ValueError('Invalid chip denominator')
     bets, folded = [0.0]*count, [False]*count
     summaries = [0.0]*100
     pot, to_call = 0.0, 0.0
@@ -144,7 +158,7 @@ def generate_features(state: GameState) -> list[float]:
                 raises[seat] += 1
         for seat in range(count):
             offset = 25*street+3*seat
-            summaries[offset] = bets[seat]/total if seat != hero else 0.0
+            summaries[offset] = bets[seat]/denominator if seat != hero else 0.0
             summaries[offset+1] = raises[seat]
             summaries[offset+2] = int(folded[seat]) if seat != hero else 0
     hole = [treys.Card.new(card_to_string(card)) for card in state.my_player.hole_cards]
@@ -154,10 +168,10 @@ def generate_features(state: GameState) -> list[float]:
     best = [0]*9
     best[min(9-_evaluator.get_rank_class(score), 8)] = 1
     position = [int(i == hero) for i in range(8)]
-    general = [bets[hero]/total, 0.0, min(stacks)/total, pot/total,
+    general = [bets[hero]/denominator, 0.0, min(stacks)/denominator, pot/denominator,
                _evaluator.get_five_card_rank_percentage(score)] + best
     occupied = [int(i < count) for i in range(8)]
-    starting = [stack/total for stack in stacks]+[0.0]*(8-count)
+    starting = [stack/denominator for stack in stacks]+[0.0]*(8-count)
     blinds = ([1.0, state.small_blind/state.big_blind] if count == 2
               else [0.5, 1.0]) + [0.0]*6
     features = position+general+occupied+starting+blinds+summaries+list(possible_hands(board_text))
@@ -321,7 +335,7 @@ def myAI(state: GameState) -> Action:
         return Action.check() if to_call == 0 else Action.call() if to_call <= state.big_blind*10 else Action.fold()
     if len(state.players) > 8:
         return Action.check() if to_call == 0 else Action.fold()
-    features = torch.tensor(generate_features(state), dtype=torch.float32)
+    features = torch.tensor(generate_features(state, chip_scale=_chip_scale), dtype=torch.float32)
     # SR5: uncomment this and comment out the SR4 feature call above.
     # features = torch.tensor(generate_features_sr5(state), dtype=torch.float32)
     with torch.inference_mode():

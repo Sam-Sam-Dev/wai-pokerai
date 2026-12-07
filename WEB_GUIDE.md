@@ -9,27 +9,43 @@ opponents. Neither existing Python file needs to be edited.
 From `wai-pokerai`, with your Python environment activated:
 
 ```sh
-python poker_web.py
+python poker_web_standard.py
 ```
 
 Or use the existing environment explicitly:
 
 ```sh
-../phh-dataset-main/myenv/bin/python poker_web.py
+../phh-dataset-main/myenv/bin/python poker_web_standard.py
 ```
 
-Open **http://127.0.0.1:8765** in your browser. Keep the command running while you
+Open **http://127.0.0.1:8766** in your browser. Keep the command running while you
 play. Press Ctrl+C to stop.
+
+The original app, `poker_web.py` on port 8765, uses the house rule where
+action starts clockwise from the button on every street.
 
 It loads `opponent_best.pth` beside `myAI.py`, or the existing
 `POKER_OPPONENT_MODEL` environment setting. You can choose a checkpoint or port:
 
 ```sh
-python poker_web.py --model /absolute/path/to/opponent_best.pth --port 8766
+python poker_web_standard.py --model /absolute/path/to/opponent_best.pth --port 8767
 ```
 
 The header explicitly distinguishes **Model connected** from **Heuristic mode**.
 No extra web framework, Node build, cloud account or frontend install is needed.
+
+## Open on your phone
+
+Connect the Mac and phone to the same Wi-Fi or hotspot. Start the duplicate
+with LAN access enabled:
+
+```sh
+../phh-dataset-main/myenv/bin/python poker_web_standard.py --lan
+```
+
+On the Mac, find the IPv4 address under **System Settings → Wi-Fi → Details →
+TCP/IP**. On the phone, open `http://<Mac IPv4 address>:8766`. Use a trusted
+network. Connected browsers can view and edit the same hand without a login.
 
 ## The linear flow
 
@@ -39,8 +55,8 @@ No extra web framework, Node build, cloud account or frontend install is needed.
    Card format: `Ah Kd`; all amounts are whole chips or cents, consistently.
 3. **Betting:** the website highlights who acts next. Record their actual action
    with Check, Call, Fold, All-in or the bet/raise form. It advances automatically
-   after each logged action. By your house rule, first action is clockwise after
-   the button on **every street, including preflop**.
+   after each logged action. The first player who can act clockwise from the big
+   blind opens preflop. On the flop, turn, and river, start clockwise from the button.
 4. **Community cards:** after betting completes, enter the three-card flop, then
    one new card for the turn and river. All-in runouts still require real cards.
 5. **Showdown:** enter publicly revealed opponent cards; leave unknown/mucked

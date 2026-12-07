@@ -1,0 +1,66 @@
+{
+  "myAI1": {
+    "matches": 128,
+    "wins": 67,
+    "win_rate": 0.5234375,
+    "win_rate_paired_95": [
+      0.46875,
+      0.578125
+    ],
+    "myAI_peak": 321.609375,
+    "opponent_peak": 309.1015625,
+    "myAI_score": 336.84375,
+    "opponent_score": 323.8671875,
+    "myAI_action_errors": 0,
+    "opponent_action_errors": 0,
+    "median_match_hands": 34.0
+  },
+  "myAI9_distilled": {
+    "matches": 128,
+    "wins": 58,
+    "win_rate": 0.453125,
+    "win_rate_paired_95": [
+      0.375,
+      0.53125
+    ],
+    "myAI_peak": 308.8984375,
+    "opponent_peak": 324.3203125,
+    "myAI_score": 323.4296875,
+    "opponent_score": 339.7890625,
+    "myAI_action_errors": 0,
+    "opponent_action_errors": 0,
+    "median_match_hands": 23.5
+  },
+  "myAI_ultimate_v2": {
+    "matches": 128,
+    "wins": 66,
+    "win_rate": 0.515625,
+    "win_rate_paired_95": [
+      0.4609375,
+      0.5703125
+    ],
+    "myAI_peak": 315.8671875,
+    "opponent_peak": 311.2890625,
+    "myAI_score": 331.0234375,
+    "opponent_score": 326.1328125,
+    "myAI_action_errors": 0,
+    "opponent_action_errors": 0,
+    "median_match_hands": 31.5
+  },
+  "bots/s": {
+    "matches": 128,
+    "wins": 102,
+    "win_rate": 0.796875,
+    "win_rate_paired_95": [
+      0.734375,
+      0.8515625
+    ],
+    "myAI_peak": 365.2734375,
+    "opponent_peak": 262.8984375,
+    "myAI_score": 383.2421875,
+    "opponent_score": 274.9296875,
+    "myAI_action_errors": 0,
+    "opponent_action_errors": 0,
+    "median_match_hands": 25.0
+  }
+}

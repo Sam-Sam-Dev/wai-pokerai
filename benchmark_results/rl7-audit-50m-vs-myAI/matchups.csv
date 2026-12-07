@@ -1,0 +1,3 @@
+suite,bot,opponent,shared_matches,finished_ahead,ahead_pct
+heads-up,bots/myAI_rl7_audit_50m,myAI,64,14,21.88
+heads-up,myAI,bots/myAI_rl7_audit_50m,64,50,78.12

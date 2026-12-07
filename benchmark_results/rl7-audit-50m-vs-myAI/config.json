@@ -1,0 +1,50 @@
+{
+  "list": false,
+  "include": [
+    "bots/myAI_rl7_audit_50m",
+    "myAI"
+  ],
+  "batches": 0,
+  "matches": 8,
+  "full_field": 0,
+  "duels": 32,
+  "table_size": 8,
+  "rules": null,
+  "stack": 200,
+  "blinds": [
+    1,
+    2
+  ],
+  "hands": 0,
+  "timeout": 1,
+  "workers": 4,
+  "seed": 20261209,
+  "out": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/rl7-audit-50m-vs-myAI",
+  "bots": {
+    "bots/myAI_rl7_audit_50m": "/Users/samsamhq/Documents/waipoker/wai-pokerai/bots/myAI_rl7_audit_50m.py",
+    "myAI": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py"
+  },
+  "planned_matches": 64,
+  "effective_rules": {
+    "hands": 0,
+    "stack": 200,
+    "bonus": 10,
+    "timeout": 1,
+    "small_blind": 1,
+    "big_blind": 2,
+    "blinds_up_every_orbits": 0,
+    "blinds_up_every_hands": 15,
+    "blind_levels": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "cut_every_orbits": 0,
+    "cut_every_hands": 0,
+    "cut_share": 0.25,
+    "ante": 0.25,
+    "ante_from_orbit": 0,
+    "ante_from_level": 4
+  }
+}

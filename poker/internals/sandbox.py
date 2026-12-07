@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -20,7 +21,7 @@ from ..player import Blind, MyPlayer, Player
 
 
 # Each team's bot can be run in a container of its own, so that its code never runs on the organiser's computer. The engine
-# and the windows stay where they are: when it is a bot's turn, the engine sends its container the game state as a line of
+# and the window stay where they are: when it is a bot's turn, the engine sends its container the game state as a line of
 # JSON, and the bot's action comes back the same way. Nothing the bot sends is unpickled or run, it is only read as JSON.
 #
 # The containers are made from the competitions repo's Docker image, which its results/run.sh builds, with the same limits:
@@ -319,7 +320,9 @@ class Sandbox:
         return [(bot.name, bot) for bot in self.bots]
 
     def command(self, container: str, folder: Path, repo: str) -> list[str]:
-        seed = "" if self.seed is None else f"{self.seed}/{repo}"  # Every bot gets its own random numbers, the same each time for a seed
+        # Every bot gets its own random numbers, the same each time for a seed. The container is only given a hash of the seed,
+        # as a bot which knew the seed itself could shuffle the deck just as the engine does, and know every card.
+        seed = "" if self.seed is None else hashlib.sha256(f"{self.seed}/{repo}".encode()).hexdigest()
 
         return [
             self.docker, "run", "--rm", "--interactive", "--pull", "never", "--name", container,

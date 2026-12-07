@@ -1,0 +1,7 @@
+{
+  "source": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/opponent-v2-architecture-duels-20261129",
+  "planned_matches": 192,
+  "submitted_script": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+  "other_shipped_script": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+  "pilot_policy": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py"
+}

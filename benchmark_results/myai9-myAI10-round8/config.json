@@ -1,0 +1,80 @@
+{
+  "seed": 2026112947,
+  "workers": 6,
+  "table_size": 8,
+  "bots": {
+    "myAI": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "myAI01": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI01.py",
+    "myAI02": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI02.py",
+    "myAI03": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03.py",
+    "myAI03_beat_examples": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+    "myAI03_examples80": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_examples80.py",
+    "myAI03_generalize": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_generalize.py",
+    "myAI03_mc": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_mc.py",
+    "myAI03_selfplay80": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_selfplay80.py",
+    "myAI1": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI1.py",
+    "myAI2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2.py",
+    "myAI2_no_mc": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI2_no_mc.py",
+    "myAIkag": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIkag.py",
+    "myAIold": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIold.py",
+    "myAIold2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIold2.py",
+    "myAIrlmps": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIrlmps.py",
+    "myAIrun2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAIrun2.py",
+    "myAI8": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI8.py",
+    "myAI9_distilled": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI9_distilled.py",
+    "myAI10_league": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI10_league.py"
+  },
+  "sha256": {
+    "myAI": "e74bf838808cb5657656b313b7518965057d078a58d0180760765c05ae68d55d",
+    "myAI01": "1ce3ce4ae7632f0736fbdd9d2707e09ccd59428abc47dc754dd34304f8d9b22a",
+    "myAI02": "8be2aa988ae0775fcbbc19d85e7d99067d38abfd71e1044deba89ee1f3af3832",
+    "myAI03": "011694a76bda9c87d206b083d6bcd6a90c409d6317646200a4cd17ae6c2514fe",
+    "myAI03_beat_examples": "3098bad5453486908bbbd88397be848fd71423f1278a60766f49182bae366b9f",
+    "myAI03_examples80": "cb76066a41a6c54163c279680080562857801fce88786900ec3cf0a79c76f100",
+    "myAI03_generalize": "c69a5508c368d9517da8e696d779930e4484da3df6b82c04a4106f891791ad83",
+    "myAI03_mc": "0d2d5e3bb577eb89996052b88e3f3574a717977ab3d972301f5ce749b0e1c51c",
+    "myAI03_selfplay80": "0f1fcba22c479376e354665e64218e2577844da3a810bb6f3ac821e17c9b63bc",
+    "myAI1": "cfa8bc26db4323f0dd2ff8786329812e749279921ef8f5b2e3a272f4206bfb1e",
+    "myAI2": "63d632e6ddd63a9a40be2bba953c72e4789ab62ea7bbd94675246acc3f1291c4",
+    "myAI2_no_mc": "917342558a36b2082f0b88f72d2012ef7f744a163272b38678eb572ff2466a26",
+    "myAIkag": "015c60146a9f6125940c8c46146acd282a1125379d286cb948539e18d64eac7d",
+    "myAIold": "c00c1cc27809f84e1acae662e2bb9520abca662b29b142b12c1b1a651f028e23",
+    "myAIold2": "2f5ead9673c89bb6ea3fb177b8f2c4be2cf7438d03916a9b0cbba46b75ddd229",
+    "myAIrlmps": "3ee540e0746a51051d54c0f177c8fe203830446a897fa2110f143074e2049bc1",
+    "myAIrun2": "1104138a8f07a25b291ed12775e0b36fc57bdbe88c0c614fb7477b187ccbb865",
+    "myAI8": "47711d0ff95df432a3f7f4b4dbcb49d1b4576adaace165384470c584f2725dbf",
+    "myAI9_distilled": "ec7df8de0e2666e49b60bcddf7be098d981a4a6799abb7a3e434c37f8c74f952",
+    "myAI10_league": "f808a6d99b284631895b6ae706f2416a8aaf21978f62b8f58d3bbf0f58b8bd6d"
+  },
+  "planned_matches": {
+    "heads-up": 672,
+    "full-field": 100
+  },
+  "effective_rules": {
+    "hands": 0,
+    "stack": 1200,
+    "timeout": 1.0,
+    "small_blind": 2,
+    "big_blind": 4,
+    "blinds_up_every_orbits": 0,
+    "blinds_up_every_hands": 15,
+    "blind_levels": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "cut_every_orbits": 0,
+    "cut_every_hands": 0,
+    "cut_share": 0.25,
+    "ante": 0.25,
+    "ante_from_orbit": 0,
+    "ante_from_level": 4
+  },
+  "anchors": [
+    "myAI9_distilled",
+    "myAI10_league"
+  ],
+  "same_deal_seeds_for_each_common_duel": true,
+  "reuses_prior_myai8_duel_seeds": false
+}

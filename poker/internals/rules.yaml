@@ -5,6 +5,7 @@
 
 hands: 0      # 0 plays on until one player has every chip. Any other number stops after that many hands, and whoever has the most chips wins
 stack: 200    # The chips each player starts with, which is 100 big blinds
+bonus: 10     # Added to a player's score for last place, twice that for the place above, and so on up to the winner
 timeout: 1    # The seconds a player gets for each action, or 0 for no limit
 
 blinds:

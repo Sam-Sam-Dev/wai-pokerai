@@ -1,0 +1,50 @@
+{
+  "list": false,
+  "include": [
+    "myAI03_beat_examples",
+    "myAI_ultimate_v2"
+  ],
+  "batches": 0,
+  "matches": 8,
+  "full_field": 0,
+  "duels": 64,
+  "table_size": 8,
+  "rules": null,
+  "stack": 200,
+  "blinds": [
+    1,
+    2
+  ],
+  "hands": 0,
+  "timeout": 1,
+  "workers": 5,
+  "seed": 20261210,
+  "out": "/Users/samsamhq/Documents/waipoker/wai-pokerai/benchmark_results/beat-examples-vs-ultimate-v2-hu",
+  "bots": {
+    "myAI03_beat_examples": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI03_beat_examples.py",
+    "myAI_ultimate_v2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI_ultimate_v2.py"
+  },
+  "planned_matches": 128,
+  "effective_rules": {
+    "hands": 0,
+    "stack": 200,
+    "bonus": 10,
+    "timeout": 1,
+    "small_blind": 1,
+    "big_blind": 2,
+    "blinds_up_every_orbits": 0,
+    "blinds_up_every_hands": 15,
+    "blind_levels": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "cut_every_orbits": 0,
+    "cut_every_hands": 0,
+    "cut_share": 0.25,
+    "ante": 0.25,
+    "ante_from_orbit": 0,
+    "ante_from_level": 4
+  }
+}

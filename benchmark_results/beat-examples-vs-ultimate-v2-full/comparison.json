@@ -1,0 +1,74 @@
+{
+  "heads-up": {
+    "tournaments": 128,
+    "field_size": 2,
+    "hands": 2252,
+    "standings": {
+      "myAI03_beat_examples": {
+        "wins": 55,
+        "peak": 306.9375,
+        "median_peak": 309.0,
+        "score": 321.234375,
+        "avg_place": 1.5703125,
+        "errors": 0,
+        "peak_rank": 2
+      },
+      "myAI_ultimate_v2": {
+        "wins": 73,
+        "peak": 324.171875,
+        "median_peak": 400.0,
+        "score": 339.875,
+        "avg_place": 1.4296875,
+        "errors": 0,
+        "peak_rank": 1
+      }
+    },
+    "head_to_head_ahead": 55,
+    "paired_peak_delta_95": [
+      -44.2580078125,
+      11.258203124999994
+    ],
+    "beat_examples_win_rate_95": [
+      0.3515625,
+      0.515625
+    ],
+    "all_bad_actions": 0,
+    "peak_leader": "myAI_ultimate_v2"
+  },
+  "full-field": {
+    "tournaments": 24,
+    "field_size": 67,
+    "hands": 8207,
+    "standings": {
+      "myAI03_beat_examples": {
+        "wins": 0,
+        "peak": 915.2083333333334,
+        "median_peak": 257.0,
+        "score": 1227.7083333333333,
+        "avg_place": 36.75,
+        "errors": 0,
+        "peak_rank": 25
+      },
+      "myAI_ultimate_v2": {
+        "wins": 1,
+        "peak": 1708.125,
+        "median_peak": 552.5,
+        "score": 2099.7916666666665,
+        "avg_place": 28.833333333333332,
+        "errors": 0,
+        "peak_rank": 6
+      }
+    },
+    "head_to_head_ahead": 9,
+    "paired_peak_delta_95": [
+      -2387.7875,
+      715.4302083333331
+    ],
+    "beat_examples_win_rate_95": [
+      0.0,
+      0.0
+    ],
+    "all_bad_actions": 1294,
+    "peak_leader": "myAI"
+  }
+}

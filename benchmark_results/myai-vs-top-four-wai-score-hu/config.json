@@ -1,0 +1,34 @@
+{
+  "seed": 202612121,
+  "pairs_per_opponent": 64,
+  "planned_matches": 512,
+  "bots": {
+    "myAI": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI.py",
+    "myAI1": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI1.py",
+    "myAI9_distilled": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI9_distilled.py",
+    "myAI_ultimate_v2": "/Users/samsamhq/Documents/waipoker/wai-pokerai/myAI_ultimate_v2.py",
+    "bots/s": "/Users/samsamhq/Documents/waipoker/wai-pokerai/bots/s.py"
+  },
+  "rules": {
+    "hands": 0,
+    "stack": 200,
+    "bonus": 10,
+    "timeout": 1,
+    "small_blind": 1,
+    "big_blind": 2,
+    "blinds_up_every_orbits": 0,
+    "blinds_up_every_hands": 15,
+    "blind_levels": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "cut_every_orbits": 0,
+    "cut_every_hands": 0,
+    "cut_share": 0.25,
+    "ante": 0.25,
+    "ante_from_orbit": 0,
+    "ante_from_level": 4
+  }
+}

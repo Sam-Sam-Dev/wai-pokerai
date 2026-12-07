@@ -1,0 +1,2749 @@
+{
+  "player": "Ultimate",
+  "replays": 72,
+  "hands": 4065,
+  "decisions": 10106,
+  "known_card_decisions": 10106,
+  "preflop_unraised": {
+    "other pocket pair": {
+      "n": 107,
+      "folds": 12,
+      "checks": 9,
+      "calls": 64,
+      "raises": 22,
+      "mean_net_bb": 6.53
+    },
+    "other unpaired": {
+      "n": 1829,
+      "folds": 482,
+      "checks": 254,
+      "calls": 975,
+      "raises": 118,
+      "mean_net_bb": 1.08
+    },
+    "premium": {
+      "n": 132,
+      "folds": 0,
+      "checks": 8,
+      "calls": 32,
+      "raises": 92,
+      "mean_net_bb": 16.64
+    },
+    "weak offsuit": {
+      "n": 714,
+      "folds": 378,
+      "checks": 85,
+      "calls": 251,
+      "raises": 0,
+      "mean_net_bb": 0.48
+    }
+  },
+  "premium_unraised_with_30bb_or_more": {
+    "n": 121,
+    "folds": 0,
+    "checks": 7,
+    "calls": 28,
+    "raises": 86,
+    "mean_net_bb": 17.77
+  },
+  "preflop_first_facing_raise": {
+    "other pocket pair": {
+      "n": 30,
+      "folds": 7,
+      "checks": 0,
+      "calls": 11,
+      "raises": 12,
+      "mean_net_bb": 22.68
+    },
+    "other unpaired": {
+      "n": 590,
+      "folds": 218,
+      "checks": 0,
+      "calls": 298,
+      "raises": 74,
+      "mean_net_bb": -0.21
+    },
+    "premium": {
+      "n": 36,
+      "folds": 0,
+      "checks": 0,
+      "calls": 6,
+      "raises": 30,
+      "mean_net_bb": 24.47
+    },
+    "weak offsuit": {
+      "n": 250,
+      "folds": 167,
+      "checks": 0,
+      "calls": 83,
+      "raises": 0,
+      "mean_net_bb": 1.26
+    }
+  },
+  "postflop_facing_bet": {
+    "flop / board pair": {
+      "n": 154,
+      "folds": 74,
+      "checks": 0,
+      "calls": 80,
+      "raises": 0,
+      "mean_net_bb": -2.97
+    },
+    "flop / full house": {
+      "n": 4,
+      "folds": 0,
+      "checks": 0,
+      "calls": 0,
+      "raises": 4,
+      "mean_net_bb": 140.54
+    },
+    "flop / high card": {
+      "n": 548,
+      "folds": 289,
+      "checks": 0,
+      "calls": 255,
+      "raises": 4,
+      "mean_net_bb": -1.24
+    },
+    "flop / lower pair": {
+      "n": 137,
+      "folds": 12,
+      "checks": 0,
+      "calls": 94,
+      "raises": 31,
+      "mean_net_bb": -2.3
+    },
+    "flop / overpair": {
+      "n": 10,
+      "folds": 0,
+      "checks": 0,
+      "calls": 5,
+      "raises": 5,
+      "mean_net_bb": -8.6
+    },
+    "flop / pocket pair": {
+      "n": 38,
+      "folds": 5,
+      "checks": 0,
+      "calls": 29,
+      "raises": 4,
+      "mean_net_bb": 2.91
+    },
+    "flop / straight": {
+      "n": 8,
+      "folds": 0,
+      "checks": 0,
+      "calls": 1,
+      "raises": 7,
+      "mean_net_bb": 102.36
+    },
+    "flop / three of a kind": {
+      "n": 24,
+      "folds": 2,
+      "checks": 0,
+      "calls": 5,
+      "raises": 17,
+      "mean_net_bb": 91.9
+    },
+    "flop / top pair": {
+      "n": 133,
+      "folds": 0,
+      "checks": 0,
+      "calls": 42,
+      "raises": 91,
+      "mean_net_bb": 28.82
+    },
+    "flop / two pair": {
+      "n": 40,
+      "folds": 6,
+      "checks": 0,
+      "calls": 16,
+      "raises": 18,
+      "mean_net_bb": 26.43
+    },
+    "river / board pair": {
+      "n": 94,
+      "folds": 70,
+      "checks": 0,
+      "calls": 24,
+      "raises": 0,
+      "mean_net_bb": -5.25
+    },
+    "river / flush": {
+      "n": 6,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 4,
+      "mean_net_bb": 30.06
+    },
+    "river / four of a kind": {
+      "n": 1,
+      "folds": 0,
+      "checks": 0,
+      "calls": 1,
+      "raises": 0,
+      "mean_net_bb": 0.27
+    },
+    "river / full house": {
+      "n": 5,
+      "folds": 1,
+      "checks": 0,
+      "calls": 4,
+      "raises": 0,
+      "mean_net_bb": 138.06
+    },
+    "river / high card": {
+      "n": 58,
+      "folds": 52,
+      "checks": 0,
+      "calls": 6,
+      "raises": 0,
+      "mean_net_bb": -6.28
+    },
+    "river / lower pair": {
+      "n": 62,
+      "folds": 29,
+      "checks": 0,
+      "calls": 33,
+      "raises": 0,
+      "mean_net_bb": -10.73
+    },
+    "river / pocket pair": {
+      "n": 8,
+      "folds": 4,
+      "checks": 0,
+      "calls": 4,
+      "raises": 0,
+      "mean_net_bb": 5.38
+    },
+    "river / straight": {
+      "n": 15,
+      "folds": 1,
+      "checks": 0,
+      "calls": 8,
+      "raises": 6,
+      "mean_net_bb": 40.24
+    },
+    "river / three of a kind": {
+      "n": 17,
+      "folds": 8,
+      "checks": 0,
+      "calls": 8,
+      "raises": 1,
+      "mean_net_bb": 40.14
+    },
+    "river / top pair": {
+      "n": 12,
+      "folds": 3,
+      "checks": 0,
+      "calls": 7,
+      "raises": 2,
+      "mean_net_bb": -3.66
+    },
+    "river / two pair": {
+      "n": 93,
+      "folds": 37,
+      "checks": 0,
+      "calls": 48,
+      "raises": 8,
+      "mean_net_bb": -7.05
+    },
+    "turn / board pair": {
+      "n": 131,
+      "folds": 73,
+      "checks": 0,
+      "calls": 58,
+      "raises": 0,
+      "mean_net_bb": -0.29
+    },
+    "turn / flush": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 0,
+      "raises": 2,
+      "mean_net_bb": 17.39
+    },
+    "turn / full house": {
+      "n": 3,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 1,
+      "mean_net_bb": 283.44
+    },
+    "turn / high card": {
+      "n": 193,
+      "folds": 124,
+      "checks": 0,
+      "calls": 69,
+      "raises": 0,
+      "mean_net_bb": -3.65
+    },
+    "turn / lower pair": {
+      "n": 110,
+      "folds": 23,
+      "checks": 0,
+      "calls": 80,
+      "raises": 7,
+      "mean_net_bb": -5.14
+    },
+    "turn / overpair": {
+      "n": 2,
+      "folds": 1,
+      "checks": 0,
+      "calls": 1,
+      "raises": 0,
+      "mean_net_bb": 49.0
+    },
+    "turn / pocket pair": {
+      "n": 23,
+      "folds": 7,
+      "checks": 0,
+      "calls": 15,
+      "raises": 1,
+      "mean_net_bb": -7.5
+    },
+    "turn / straight": {
+      "n": 8,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 6,
+      "mean_net_bb": 10.58
+    },
+    "turn / three of a kind": {
+      "n": 15,
+      "folds": 1,
+      "checks": 0,
+      "calls": 5,
+      "raises": 9,
+      "mean_net_bb": 117.14
+    },
+    "turn / top pair": {
+      "n": 35,
+      "folds": 5,
+      "checks": 0,
+      "calls": 19,
+      "raises": 11,
+      "mean_net_bb": 8.65
+    },
+    "turn / two pair": {
+      "n": 59,
+      "folds": 7,
+      "checks": 0,
+      "calls": 39,
+      "raises": 13,
+      "mean_net_bb": -2.42
+    }
+  },
+  "strong_hands_facing_small_bet": {
+    "flop": {
+      "n": 123,
+      "folds": 0,
+      "checks": 0,
+      "calls": 38,
+      "raises": 85,
+      "mean_net_bb": 38.13
+    },
+    "river": {
+      "n": 78,
+      "folds": 11,
+      "checks": 0,
+      "calls": 55,
+      "raises": 12,
+      "mean_net_bb": 14.44
+    },
+    "turn": {
+      "n": 76,
+      "folds": 1,
+      "checks": 0,
+      "calls": 51,
+      "raises": 24,
+      "mean_net_bb": 37.48
+    }
+  },
+  "heads_up_all_in_calls": {
+    "flop": {
+      "n": 39,
+      "folds": 0,
+      "checks": 0,
+      "calls": 39,
+      "raises": 0,
+      "mean_net_bb": 2.62
+    },
+    "preflop": {
+      "n": 51,
+      "folds": 0,
+      "checks": 0,
+      "calls": 51,
+      "raises": 0,
+      "mean_net_bb": 8.18
+    },
+    "river": {
+      "n": 25,
+      "folds": 0,
+      "checks": 0,
+      "calls": 25,
+      "raises": 0,
+      "mean_net_bb": 7.88
+    },
+    "turn": {
+      "n": 32,
+      "folds": 0,
+      "checks": 0,
+      "calls": 32,
+      "raises": 0,
+      "mean_net_bb": 7.83
+    }
+  },
+  "all_in_calls_at_least_10pp_below_odds": {
+    "flop": {
+      "n": 3,
+      "folds": 0,
+      "checks": 0,
+      "calls": 3,
+      "raises": 0,
+      "mean_net_bb": -17.84
+    },
+    "preflop": {
+      "n": 11,
+      "folds": 0,
+      "checks": 0,
+      "calls": 11,
+      "raises": 0,
+      "mean_net_bb": -20.1
+    },
+    "river": {
+      "n": 7,
+      "folds": 0,
+      "checks": 0,
+      "calls": 7,
+      "raises": 0,
+      "mean_net_bb": -69.32
+    },
+    "turn": {
+      "n": 5,
+      "folds": 0,
+      "checks": 0,
+      "calls": 5,
+      "raises": 0,
+      "mean_net_bb": 0.3
+    }
+  },
+  "river_heads_up_folds_with_known_cards": 171,
+  "river_heads_up_folds_ahead": 41,
+  "river_heads_up_facing_bet": {
+    "n": 320,
+    "folds": 171,
+    "checks": 0,
+    "calls": 131,
+    "raises": 18,
+    "mean_net_bb": -0.51
+  },
+  "busts": {
+    "flop / high card": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 0,
+      "mean_net_bb": -26.08
+    },
+    "flop / lower pair": {
+      "n": 4,
+      "folds": 0,
+      "checks": 0,
+      "calls": 3,
+      "raises": 1,
+      "mean_net_bb": -16.12
+    },
+    "flop / overpair": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 0,
+      "mean_net_bb": -54.52
+    },
+    "flop / top pair": {
+      "n": 7,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 5,
+      "mean_net_bb": -78.36
+    },
+    "flop / two pair": {
+      "n": 3,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 1,
+      "mean_net_bb": -40.33
+    },
+    "preflop / other pocket pair": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 0,
+      "mean_net_bb": -22.58
+    },
+    "preflop / other unpaired": {
+      "n": 8,
+      "folds": 0,
+      "checks": 0,
+      "calls": 8,
+      "raises": 0,
+      "mean_net_bb": -30.9
+    },
+    "preflop / premium": {
+      "n": 1,
+      "folds": 0,
+      "checks": 0,
+      "calls": 0,
+      "raises": 1,
+      "mean_net_bb": -67.67
+    },
+    "preflop / weak offsuit": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 0,
+      "mean_net_bb": -1.5
+    },
+    "river / top pair": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 1,
+      "raises": 1,
+      "mean_net_bb": -164.21
+    },
+    "river / two pair": {
+      "n": 5,
+      "folds": 0,
+      "checks": 0,
+      "calls": 5,
+      "raises": 0,
+      "mean_net_bb": -80.5
+    },
+    "turn / high card": {
+      "n": 1,
+      "folds": 0,
+      "checks": 0,
+      "calls": 1,
+      "raises": 0,
+      "mean_net_bb": -2.63
+    },
+    "turn / lower pair": {
+      "n": 3,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 1,
+      "mean_net_bb": -38.95
+    },
+    "turn / pocket pair": {
+      "n": 1,
+      "folds": 0,
+      "checks": 0,
+      "calls": 1,
+      "raises": 0,
+      "mean_net_bb": -291.0
+    },
+    "turn / top pair": {
+      "n": 2,
+      "folds": 0,
+      "checks": 0,
+      "calls": 2,
+      "raises": 0,
+      "mean_net_bb": -88.04
+    },
+    "turn / two pair": {
+      "n": 4,
+      "folds": 0,
+      "checks": 0,
+      "calls": 3,
+      "raises": 1,
+      "mean_net_bb": -80.57
+    }
+  },
+  "busts_by_action": {
+    "raise": 11,
+    "call": 38
+  },
+  "busts_without_a_choice": 1,
+  "examples": {
+    "largest_losing_hands": [
+      {
+        "file": "holdout-1-86621911-0-base.json.gz",
+        "table": 1,
+        "hand": 12,
+        "starting": 2706,
+        "ending": 1258,
+        "net_bb": -362.0,
+        "frame": 14,
+        "street": "flop",
+        "action": "call",
+        "hole": [
+          "Kc",
+          "Js"
+        ],
+        "board": [
+          "3h",
+          "Jc",
+          "6c"
+        ],
+        "hand_class": "top pair",
+        "to_call": 888,
+        "pot": 2022,
+        "pot_odds": 0.3052,
+        "small_bet": false,
+        "paid": 888,
+        "stack_bb": 536.5,
+        "heads_up": true,
+        "opponent": "myAI_v2_1_mc",
+        "opponent_hole": [
+          "Qc",
+          "Qd"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.2384,
+        "edge_vs_actual": -0.0668
+      },
+      {
+        "file": "holdout-1-86621938-1-base.json.gz",
+        "table": 1,
+        "hand": 4,
+        "starting": 1214,
+        "ending": 4,
+        "net_bb": -302.5,
+        "frame": 13,
+        "street": "flop",
+        "action": "raise",
+        "hole": [
+          "Ah",
+          "3h"
+        ],
+        "board": [
+          "8c",
+          "4d",
+          "Ad"
+        ],
+        "hand_class": "top pair",
+        "to_call": 336,
+        "pot": 672,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 1054,
+        "stack_bb": 263.5,
+        "heads_up": true,
+        "opponent": "myAI_v2_1_mc",
+        "opponent_hole": [
+          "As",
+          "Qc"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621939-1-base.json.gz",
+        "table": 1,
+        "hand": 2,
+        "starting": 1797,
+        "ending": 0,
+        "net_bb": -299.5,
+        "frame": 25,
+        "street": "river",
+        "action": "raise",
+        "hole": [
+          "Ks",
+          "Qs"
+        ],
+        "board": [
+          "2s",
+          "5d",
+          "Js",
+          "Kc",
+          "3c"
+        ],
+        "hand_class": "top pair",
+        "to_call": 0,
+        "pot": 1296,
+        "pot_odds": 0.0,
+        "small_bet": false,
+        "paid": 1224,
+        "stack_bb": 204.0,
+        "heads_up": true,
+        "opponent": "examples/call_when_blind",
+        "opponent_hole": [
+          "Jd",
+          "Kh"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621929-1-base.json.gz",
+        "table": 1,
+        "hand": 3,
+        "starting": 1200,
+        "ending": 6,
+        "net_bb": -298.5,
+        "frame": 9,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Ad",
+          "7d"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1180,
+        "pot": 1214,
+        "pot_odds": 0.4929,
+        "small_bet": false,
+        "paid": 1180,
+        "stack_bb": 296.5,
+        "heads_up": true,
+        "opponent": "examples/real_play_statistics",
+        "opponent_hole": [
+          "Qc",
+          "Ah"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.3223,
+        "edge_vs_actual": -0.1706
+      },
+      {
+        "file": "holdout-2-86621918-4-base.json.gz",
+        "table": 1,
+        "hand": 11,
+        "starting": 1746,
+        "ending": 0,
+        "net_bb": -291.0,
+        "frame": 19,
+        "street": "turn",
+        "action": "call",
+        "hole": [
+          "7h",
+          "7c"
+        ],
+        "board": [
+          "Jc",
+          "4d",
+          "6d",
+          "9d"
+        ],
+        "hand_class": "pocket pair",
+        "to_call": 420,
+        "pot": 3600,
+        "pot_odds": 0.1186,
+        "small_bet": true,
+        "paid": 420,
+        "stack_bb": 70.0,
+        "heads_up": true,
+        "opponent": "myAIold2",
+        "opponent_hole": [
+          "3h",
+          "9s"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0455,
+        "edge_vs_actual": -0.0731
+      },
+      {
+        "file": "holdout-1-86621917-5-base.json.gz",
+        "table": 1,
+        "hand": 4,
+        "starting": 1292,
+        "ending": 158,
+        "net_bb": -283.5,
+        "frame": 9,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "9h",
+          "Tc"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1190,
+        "pot": 2368,
+        "pot_odds": 0.3345,
+        "small_bet": false,
+        "paid": 1190,
+        "stack_bb": 322.0,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621915-2-base.json.gz",
+        "table": 1,
+        "hand": 1,
+        "starting": 1800,
+        "ending": 108,
+        "net_bb": -282.0,
+        "frame": 14,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Ah",
+          "Jd"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1179,
+        "pot": 2358,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 1179,
+        "stack_bb": 214.5,
+        "heads_up": true,
+        "opponent": "examples/raise_by_pot_when_biggest_stack",
+        "opponent_hole": [
+          "Qd",
+          "8h"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621944-5-base.json.gz",
+        "table": 1,
+        "hand": 10,
+        "starting": 1122,
+        "ending": 0,
+        "net_bb": -280.5,
+        "frame": 16,
+        "street": "flop",
+        "action": "raise",
+        "hole": [
+          "Jd",
+          "Ah"
+        ],
+        "board": [
+          "4d",
+          "Jc",
+          "5c"
+        ],
+        "hand_class": "top pair",
+        "to_call": 188,
+        "pot": 752,
+        "pot_odds": 0.2,
+        "small_bet": true,
+        "paid": 842,
+        "stack_bb": 210.5,
+        "heads_up": true,
+        "opponent": "myAI03_generalize",
+        "opponent_hole": [
+          "Kc",
+          "Kd"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621914-2-base.json.gz",
+        "table": 1,
+        "hand": 12,
+        "starting": 1514,
+        "ending": 440,
+        "net_bb": -268.5,
+        "frame": 15,
+        "street": "flop",
+        "action": "raise",
+        "hole": [
+          "Kh",
+          "Qs"
+        ],
+        "board": [
+          "Kc",
+          "6d",
+          "7h"
+        ],
+        "hand_class": "top pair",
+        "to_call": 432,
+        "pot": 864,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 1080,
+        "stack_bb": 326.5,
+        "heads_up": true,
+        "opponent": "myAI_v2_1_mc",
+        "opponent_hole": [
+          "Ks",
+          "Ah"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621945-5-base.json.gz",
+        "table": 1,
+        "hand": 11,
+        "starting": 1281,
+        "ending": 0,
+        "net_bb": -213.5,
+        "frame": 25,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "Qh",
+          "Qd"
+        ],
+        "board": [
+          "8d",
+          "2c",
+          "6h",
+          "2d",
+          "3h"
+        ],
+        "hand_class": "two pair",
+        "to_call": 6,
+        "pot": 2598,
+        "pot_odds": 0.0023,
+        "small_bet": true,
+        "paid": 6,
+        "stack_bb": 1.0,
+        "heads_up": true,
+        "opponent": "myAIold2",
+        "opponent_hole": [
+          "2s",
+          "Js"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.0023
+      },
+      {
+        "file": "holdout-2-86621930-1-base.json.gz",
+        "table": 1,
+        "hand": 1,
+        "starting": 1800,
+        "ending": 567,
+        "net_bb": -205.5,
+        "frame": 13,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "9s",
+          "As"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 855,
+        "pot": 1710,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 855,
+        "stack_bb": 237.0,
+        "heads_up": true,
+        "opponent": "examples/raise_by_pot_when_biggest_stack",
+        "opponent_hole": [
+          "3s",
+          "2s"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621911-0-base.json.gz",
+        "table": 1,
+        "hand": 24,
+        "starting": 2428,
+        "ending": 932,
+        "net_bb": -187.0,
+        "frame": 20,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "Ts",
+          "Ad"
+        ],
+        "board": [
+          "Qc",
+          "4s",
+          "9d",
+          "4d",
+          "Jh"
+        ],
+        "hand_class": "board pair",
+        "to_call": 368,
+        "pot": 2636,
+        "pot_odds": 0.1225,
+        "small_bet": true,
+        "paid": 368,
+        "stack_bb": 162.5,
+        "heads_up": true,
+        "opponent": "myAI_v2_1_mc",
+        "opponent_hole": [
+          "Js",
+          "Ks"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.1225
+      },
+      {
+        "file": "holdout-2-86621930-0-base.json.gz",
+        "table": 1,
+        "hand": 38,
+        "starting": 2772,
+        "ending": 0,
+        "net_bb": -154.0,
+        "frame": 11,
+        "street": "flop",
+        "action": "raise",
+        "hole": [
+          "Ad",
+          "3d"
+        ],
+        "board": [
+          "Ac",
+          "Jd",
+          "Ts"
+        ],
+        "hand_class": "top pair",
+        "to_call": 477,
+        "pot": 1908,
+        "pot_odds": 0.2,
+        "small_bet": true,
+        "paid": 2088,
+        "stack_bb": 116.0,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "Ah",
+          "Jh"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621930-1-base.json.gz",
+        "table": 1,
+        "hand": 38,
+        "starting": 2580,
+        "ending": 0,
+        "net_bb": -143.3333,
+        "frame": 16,
+        "street": "turn",
+        "action": "call",
+        "hole": [
+          "Ad",
+          "3d"
+        ],
+        "board": [
+          "Ac",
+          "Jd",
+          "Ts",
+          "7s"
+        ],
+        "hand_class": "top pair",
+        "to_call": 1770,
+        "pot": 3667,
+        "pot_odds": 0.343,
+        "small_bet": false,
+        "paid": 1770,
+        "stack_bb": 98.33,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "Ah",
+          "Jh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.343
+      },
+      {
+        "file": "holdout-2-86621930-1-base.json.gz",
+        "table": 1,
+        "hand": 28,
+        "starting": 3117,
+        "ending": 1458,
+        "net_bb": -138.25,
+        "frame": 27,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "Jc",
+          "Th"
+        ],
+        "board": [
+          "5s",
+          "2d",
+          "7c",
+          "Jd",
+          "Ah"
+        ],
+        "hand_class": "lower pair",
+        "to_call": 93,
+        "pot": 4890,
+        "pot_odds": 0.0187,
+        "small_bet": true,
+        "paid": 93,
+        "stack_bb": 129.25,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false
+      }
+    ],
+    "poor_equity_all_in_calls": [
+      {
+        "file": "holdout-0-86621919-1-base.json.gz",
+        "table": 1,
+        "hand": 11,
+        "starting": 161,
+        "ending": 323,
+        "net_bb": 81.0,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Td",
+          "Jc"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 159,
+        "pot": 396,
+        "pot_odds": 0.4923,
+        "small_bet": false,
+        "paid": 159,
+        "stack_bb": 79.5,
+        "heads_up": true,
+        "opponent": "examples/phil_hellmuth",
+        "opponent_hole": [
+          "Qh",
+          "Qc"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.1406,
+        "edge_vs_actual": -0.3517
+      },
+      {
+        "file": "holdout-2-86621930-1-base.json.gz",
+        "table": 1,
+        "hand": 38,
+        "starting": 2580,
+        "ending": 0,
+        "net_bb": -143.3333,
+        "frame": 16,
+        "street": "turn",
+        "action": "call",
+        "hole": [
+          "Ad",
+          "3d"
+        ],
+        "board": [
+          "Ac",
+          "Jd",
+          "Ts",
+          "7s"
+        ],
+        "hand_class": "top pair",
+        "to_call": 1770,
+        "pot": 3667,
+        "pot_odds": 0.343,
+        "small_bet": false,
+        "paid": 1770,
+        "stack_bb": 98.33,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "Ah",
+          "Jh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.343
+      },
+      {
+        "file": "holdout-0-86621937-1-base.json.gz",
+        "table": 1,
+        "hand": 34,
+        "starting": 55,
+        "ending": 0,
+        "net_bb": -9.1667,
+        "frame": 5,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "2c",
+          "As"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 49,
+        "pot": 314,
+        "pot_odds": 0.4336,
+        "small_bet": false,
+        "paid": 49,
+        "stack_bb": 8.17,
+        "heads_up": true,
+        "opponent": "examples/phil_hellmuth",
+        "opponent_hole": [
+          "Ah",
+          "Ac"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": true,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0967,
+        "edge_vs_actual": -0.3369
+      },
+      {
+        "file": "holdout-0-86621928-0-base.json.gz",
+        "table": 1,
+        "hand": 17,
+        "starting": 340,
+        "ending": 121,
+        "net_bb": -54.75,
+        "frame": 20,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "Tc",
+          "Jd"
+        ],
+        "board": [
+          "Qd",
+          "Jh",
+          "2c",
+          "8h",
+          "6c"
+        ],
+        "hand_class": "lower pair",
+        "to_call": 117,
+        "pot": 327,
+        "pot_odds": 0.2635,
+        "small_bet": false,
+        "paid": 117,
+        "stack_bb": 59.5,
+        "heads_up": true,
+        "opponent": "myAI9_distilled",
+        "opponent_hole": [
+          "Js",
+          "Kh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.2635
+      },
+      {
+        "file": "holdout-1-86621929-0-base.json.gz",
+        "table": 1,
+        "hand": 66,
+        "starting": 4974,
+        "ending": 7200,
+        "net_bb": 55.65,
+        "frame": 6,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Kc",
+          "9h"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 2183,
+        "pot": 2269,
+        "pot_odds": 0.4903,
+        "small_bet": false,
+        "paid": 2183,
+        "stack_bb": 123.28,
+        "heads_up": true,
+        "opponent": "examples/real_play_statistics",
+        "opponent_hole": [
+          "Qh",
+          "Qd"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.2295,
+        "edge_vs_actual": -0.2608
+      },
+      {
+        "file": "holdout-1-86621926-4-base.json.gz",
+        "table": 1,
+        "hand": 37,
+        "starting": 2550,
+        "ending": 1438,
+        "net_bb": -92.6667,
+        "frame": 17,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "Jd",
+          "Jh"
+        ],
+        "board": [
+          "Qc",
+          "2h",
+          "4s",
+          "7s",
+          "8c"
+        ],
+        "hand_class": "pocket pair",
+        "to_call": 554,
+        "pot": 1688,
+        "pot_odds": 0.2471,
+        "small_bet": false,
+        "paid": 554,
+        "stack_bb": 166.0,
+        "heads_up": true,
+        "opponent": "myAI2_no_mc",
+        "opponent_hole": [
+          "Kd",
+          "Kh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.2471
+      },
+      {
+        "file": "holdout-1-86621935-5-base.json.gz",
+        "table": 1,
+        "hand": 33,
+        "starting": 1670,
+        "ending": 2827,
+        "net_bb": 96.4167,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Ah",
+          "2d"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1145,
+        "pot": 1169,
+        "pot_odds": 0.4948,
+        "small_bet": false,
+        "paid": 1145,
+        "stack_bb": 138.17,
+        "heads_up": true,
+        "opponent": "examples/real_play_statistics",
+        "opponent_hole": [
+          "As",
+          "Kh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": true,
+        "first_unraised": false,
+        "equity_vs_actual": 0.25,
+        "edge_vs_actual": -0.2448
+      },
+      {
+        "file": "holdout-0-86621934-4-base.json.gz",
+        "table": 1,
+        "hand": 15,
+        "starting": 121,
+        "ending": 0,
+        "net_bb": -60.5,
+        "frame": 18,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "8s",
+          "8d"
+        ],
+        "board": [
+          "3h",
+          "Kd",
+          "3d",
+          "5c",
+          "4h"
+        ],
+        "hand_class": "two pair",
+        "to_call": 54,
+        "pot": 202,
+        "pot_odds": 0.2222,
+        "small_bet": false,
+        "paid": 54,
+        "stack_bb": 27.0,
+        "heads_up": true,
+        "opponent": "myAI",
+        "opponent_hole": [
+          "Jd",
+          "Js"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.2222
+      },
+      {
+        "file": "holdout-1-86621914-3-base.json.gz",
+        "table": 1,
+        "hand": 37,
+        "starting": 878,
+        "ending": 0,
+        "net_bb": -73.1667,
+        "frame": 17,
+        "street": "turn",
+        "action": "call",
+        "hole": [
+          "7h",
+          "Qc"
+        ],
+        "board": [
+          "3c",
+          "7s",
+          "4h",
+          "3h"
+        ],
+        "hand_class": "two pair",
+        "to_call": 470,
+        "pot": 1728,
+        "pot_odds": 0.2605,
+        "small_bet": false,
+        "paid": 470,
+        "stack_bb": 39.17,
+        "heads_up": true,
+        "opponent": "myAI2_no_mc",
+        "opponent_hole": [
+          "As",
+          "Ad"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0455,
+        "edge_vs_actual": -0.215
+      },
+      {
+        "file": "holdout-2-86621912-0-base.json.gz",
+        "table": 1,
+        "hand": 61,
+        "starting": 6188,
+        "ending": 6206,
+        "net_bb": 0.3,
+        "frame": 11,
+        "street": "flop",
+        "action": "call",
+        "hole": [
+          "Js",
+          "Qd"
+        ],
+        "board": [
+          "5h",
+          "As",
+          "2h"
+        ],
+        "hand_class": "high card",
+        "to_call": 1495,
+        "pot": 4647,
+        "pot_odds": 0.2434,
+        "small_bet": false,
+        "paid": 1495,
+        "stack_bb": 77.17,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "Ac",
+          "Td"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0354,
+        "edge_vs_actual": -0.208
+      },
+      {
+        "file": "holdout-1-86621923-3-base.json.gz",
+        "table": 1,
+        "hand": 84,
+        "starting": 2130,
+        "ending": 248,
+        "net_bb": -23.525,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "6h",
+          "Ks"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1797,
+        "pot": 1977,
+        "pot_odds": 0.4762,
+        "small_bet": false,
+        "paid": 1797,
+        "stack_bb": 25.56,
+        "heads_up": true,
+        "opponent": "examples/real_play_statistics",
+        "opponent_hole": [
+          "Ac",
+          "Kd"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": true,
+        "first_unraised": false,
+        "equity_vs_actual": 0.2764,
+        "edge_vs_actual": -0.1998
+      },
+      {
+        "file": "holdout-1-86621911-0-base.json.gz",
+        "table": 1,
+        "hand": 50,
+        "starting": 1620,
+        "ending": 0,
+        "net_bb": -81.0,
+        "frame": 15,
+        "street": "turn",
+        "action": "call",
+        "hole": [
+          "5h",
+          "Ks"
+        ],
+        "board": [
+          "9s",
+          "5c",
+          "4s",
+          "4h"
+        ],
+        "hand_class": "two pair",
+        "to_call": 767,
+        "pot": 2592,
+        "pot_odds": 0.2351,
+        "small_bet": false,
+        "paid": 767,
+        "stack_bb": 38.35,
+        "heads_up": true,
+        "opponent": "myAI_v2_1_mc",
+        "opponent_hole": [
+          "4c",
+          "Ac"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0455,
+        "edge_vs_actual": -0.1896
+      },
+      {
+        "file": "holdout-2-86621927-5-base.json.gz",
+        "table": 1,
+        "hand": 70,
+        "starting": 1927,
+        "ending": 0,
+        "net_bb": -32.1167,
+        "frame": 9,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Td",
+          "Jc"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1462,
+        "pot": 3522,
+        "pot_odds": 0.3701,
+        "small_bet": false,
+        "paid": 1462,
+        "stack_bb": 24.37,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "Ks",
+          "Kd"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.1826,
+        "edge_vs_actual": -0.1875
+      },
+      {
+        "file": "holdout-1-86621923-3-base.json.gz",
+        "table": 1,
+        "hand": 94,
+        "starting": 596,
+        "ending": 0,
+        "net_bb": -4.9667,
+        "frame": 18,
+        "street": "river",
+        "action": "call",
+        "hole": [
+          "7c",
+          "5c"
+        ],
+        "board": [
+          "3s",
+          "3h",
+          "5d",
+          "9d",
+          "Td"
+        ],
+        "hand_class": "two pair",
+        "to_call": 228,
+        "pot": 1608,
+        "pot_odds": 0.181,
+        "small_bet": true,
+        "paid": 228,
+        "stack_bb": 1.9,
+        "heads_up": true,
+        "opponent": "myAIkag",
+        "opponent_hole": [
+          "Ts",
+          "Ks"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.0,
+        "edge_vs_actual": -0.181
+      },
+      {
+        "file": "holdout-1-86621929-1-base.json.gz",
+        "table": 1,
+        "hand": 3,
+        "starting": 1200,
+        "ending": 6,
+        "net_bb": -298.5,
+        "frame": 9,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Ad",
+          "7d"
+        ],
+        "board": [],
+        "hand_class": "other unpaired",
+        "to_call": 1180,
+        "pot": 1214,
+        "pot_odds": 0.4929,
+        "small_bet": false,
+        "paid": 1180,
+        "stack_bb": 296.5,
+        "heads_up": true,
+        "opponent": "examples/real_play_statistics",
+        "opponent_hole": [
+          "Qc",
+          "Ah"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 0.3223,
+        "edge_vs_actual": -0.1706
+      }
+    ],
+    "river_folds_ahead": [
+      {
+        "file": "holdout-2-86621942-2-base.json.gz",
+        "table": 1,
+        "hand": 74,
+        "starting": 4046,
+        "ending": 3734,
+        "net_bb": -5.2,
+        "frame": 16,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "5c",
+          "5s"
+        ],
+        "board": [
+          "Jh",
+          "3c",
+          "Td",
+          "3s",
+          "Kd"
+        ],
+        "hand_class": "two pair",
+        "to_call": 3734,
+        "pot": 6883,
+        "pot_odds": 0.4579,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 62.23,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "Ah",
+          "6d"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.5421
+      },
+      {
+        "file": "holdout-2-86621927-5-base.json.gz",
+        "table": 1,
+        "hand": 67,
+        "starting": 2620,
+        "ending": 2185,
+        "net_bb": -7.25,
+        "frame": 19,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "7d",
+          "Jd"
+        ],
+        "board": [
+          "Jh",
+          "4h",
+          "9s",
+          "5h",
+          "Jc"
+        ],
+        "hand_class": "three of a kind",
+        "to_call": 2185,
+        "pot": 4754,
+        "pot_odds": 0.4072,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 36.42,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "Qd",
+          "9h"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.5928
+      },
+      {
+        "file": "holdout-1-86621935-5-base.json.gz",
+        "table": 1,
+        "hand": 86,
+        "starting": 2902,
+        "ending": 2322,
+        "net_bb": -7.25,
+        "frame": 17,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "Jh",
+          "8c"
+        ],
+        "board": [
+          "6h",
+          "Jd",
+          "2d",
+          "Ah",
+          "8h"
+        ],
+        "hand_class": "two pair",
+        "to_call": 2322,
+        "pot": 4257,
+        "pot_odds": 0.3943,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 29.02,
+        "heads_up": true,
+        "opponent": "myAI03_generalize",
+        "opponent_hole": [
+          "5h",
+          "6d"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6057
+      },
+      {
+        "file": "holdout-2-86621942-2-base.json.gz",
+        "table": 1,
+        "hand": 46,
+        "starting": 6008,
+        "ending": 5884,
+        "net_bb": -4.1333,
+        "frame": 18,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "8s",
+          "Js"
+        ],
+        "board": [
+          "4d",
+          "9d",
+          "Ks",
+          "6s",
+          "7h"
+        ],
+        "hand_class": "high card",
+        "to_call": 3783,
+        "pot": 4032,
+        "pot_odds": 0.4841,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 196.13,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "2c",
+          "3s"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.5159
+      },
+      {
+        "file": "holdout-2-86621936-4-base.json.gz",
+        "table": 1,
+        "hand": 42,
+        "starting": 6805,
+        "ending": 6733,
+        "net_bb": -4.0,
+        "frame": 18,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "Kd",
+          "8s"
+        ],
+        "board": [
+          "Ad",
+          "Ah",
+          "8d",
+          "Ts",
+          "7d"
+        ],
+        "hand_class": "two pair",
+        "to_call": 2221,
+        "pot": 2383,
+        "pot_odds": 0.4824,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 374.06,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "Jd",
+          "Qh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.5176
+      },
+      {
+        "file": "holdout-2-86621942-2-base.json.gz",
+        "table": 1,
+        "hand": 89,
+        "starting": 7973,
+        "ending": 7608,
+        "net_bb": -3.0417,
+        "frame": 14,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "6c",
+          "Jh"
+        ],
+        "board": [
+          "5d",
+          "Ac",
+          "5h",
+          "Th",
+          "Kh"
+        ],
+        "hand_class": "board pair",
+        "to_call": 120,
+        "pot": 850,
+        "pot_odds": 0.1237,
+        "small_bet": true,
+        "paid": 0,
+        "stack_bb": 63.4,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "2s",
+          "8c"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.8763
+      },
+      {
+        "file": "holdout-2-86621942-2-base.json.gz",
+        "table": 1,
+        "hand": 97,
+        "starting": 5747,
+        "ending": 5559,
+        "net_bb": -1.0444,
+        "frame": 14,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "4h",
+          "As"
+        ],
+        "board": [
+          "Kc",
+          "5d",
+          "2d",
+          "Qc",
+          "9c"
+        ],
+        "hand_class": "high card",
+        "to_call": 376,
+        "pot": 752,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 30.88,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "3d",
+          "4d"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6667
+      },
+      {
+        "file": "holdout-2-86621924-2-base.json.gz",
+        "table": 1,
+        "hand": 70,
+        "starting": 6130,
+        "ending": 6007,
+        "net_bb": -2.05,
+        "frame": 19,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "Qs",
+          "2d"
+        ],
+        "board": [
+          "Ts",
+          "Ks",
+          "4d",
+          "8h",
+          "Kc"
+        ],
+        "hand_class": "board pair",
+        "to_call": 309,
+        "pot": 618,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 100.12,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "3s",
+          "9c"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6667
+      },
+      {
+        "file": "holdout-0-86621940-3-base.json.gz",
+        "table": 1,
+        "hand": 52,
+        "starting": 466,
+        "ending": 333,
+        "net_bb": -13.3,
+        "frame": 16,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "7c",
+          "Qs"
+        ],
+        "board": [
+          "4c",
+          "Th",
+          "3d",
+          "7s",
+          "Kd"
+        ],
+        "hand_class": "lower pair",
+        "to_call": 280,
+        "pot": 547,
+        "pot_odds": 0.3386,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 33.3,
+        "heads_up": true,
+        "opponent": "myAI03_beat_examples",
+        "opponent_hole": [
+          "5c",
+          "As"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6614
+      },
+      {
+        "file": "holdout-0-86621916-4-base.json.gz",
+        "table": 1,
+        "hand": 23,
+        "starting": 40,
+        "ending": 14,
+        "net_bb": -6.5,
+        "frame": 17,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "2h",
+          "Qc"
+        ],
+        "board": [
+          "2c",
+          "7c",
+          "3d",
+          "9s",
+          "Jd"
+        ],
+        "hand_class": "lower pair",
+        "to_call": 14,
+        "pot": 530,
+        "pot_odds": 0.1707,
+        "small_bet": true,
+        "paid": 0,
+        "stack_bb": 3.5,
+        "heads_up": true,
+        "opponent": "myAI9_distilled",
+        "opponent_hole": [
+          "4s",
+          "Kh"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.8293
+      },
+      {
+        "file": "holdout-0-86621940-3-base.json.gz",
+        "table": 1,
+        "hand": 30,
+        "starting": 374,
+        "ending": 318,
+        "net_bb": -14.0,
+        "frame": 15,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "Td",
+          "Tc"
+        ],
+        "board": [
+          "Kc",
+          "6d",
+          "Ks",
+          "8h",
+          "5d"
+        ],
+        "hand_class": "two pair",
+        "to_call": 318,
+        "pot": 520,
+        "pot_odds": 0.424,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 79.5,
+        "heads_up": true,
+        "opponent": "myAI03_beat_examples",
+        "opponent_hole": [
+          "Ts",
+          "8d"
+        ],
+        "closes_all_in": true,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.576
+      },
+      {
+        "file": "holdout-1-86621926-5-base.json.gz",
+        "table": 1,
+        "hand": 48,
+        "starting": 1669,
+        "ending": 1553,
+        "net_bb": -5.8,
+        "frame": 18,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "7d",
+          "Td"
+        ],
+        "board": [
+          "Ac",
+          "8h",
+          "Ad",
+          "Tc",
+          "Th"
+        ],
+        "hand_class": "full house",
+        "to_call": 245,
+        "pot": 490,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 77.65,
+        "heads_up": true,
+        "opponent": "myAI03_generalize",
+        "opponent_hole": [
+          "9s",
+          "6c"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6667
+      },
+      {
+        "file": "holdout-2-86621942-2-base.json.gz",
+        "table": 1,
+        "hand": 54,
+        "starting": 5823,
+        "ending": 5714,
+        "net_bb": -3.6333,
+        "frame": 16,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "3h",
+          "Ac"
+        ],
+        "board": [
+          "9h",
+          "4c",
+          "9d",
+          "Qd",
+          "Qs"
+        ],
+        "hand_class": "two pair",
+        "to_call": 234,
+        "pot": 468,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 190.47,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "Jh",
+          "Kh"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6667
+      },
+      {
+        "file": "holdout-2-86621924-3-base.json.gz",
+        "table": 1,
+        "hand": 55,
+        "starting": 5589,
+        "ending": 5498,
+        "net_bb": -3.0333,
+        "frame": 15,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "2s",
+          "6d"
+        ],
+        "board": [
+          "6s",
+          "Ah",
+          "Qc",
+          "Ks",
+          "5h"
+        ],
+        "hand_class": "lower pair",
+        "to_call": 183,
+        "pot": 366,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 183.27,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "Js",
+          "8c"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6667
+      },
+      {
+        "file": "holdout-1-86621935-5-base.json.gz",
+        "table": 1,
+        "hand": 73,
+        "starting": 2478,
+        "ending": 2395,
+        "net_bb": -2.075,
+        "frame": 17,
+        "street": "river",
+        "action": "fold",
+        "hole": [
+          "5d",
+          "4s"
+        ],
+        "board": [
+          "Td",
+          "6c",
+          "Tc",
+          "4d",
+          "9d"
+        ],
+        "hand_class": "two pair",
+        "to_call": 169,
+        "pot": 338,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 0,
+        "stack_bb": 59.88,
+        "heads_up": true,
+        "opponent": "myAI03_generalize",
+        "opponent_hole": [
+          "Qc",
+          "Js"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": false,
+        "first_unraised": false,
+        "equity_vs_actual": 1.0,
+        "edge_vs_actual": 0.6667
+      }
+    ],
+    "premium_folds_without_a_raise": [],
+    "weak_preflop_continues": [
+      {
+        "file": "holdout-2-86621933-3-base.json.gz",
+        "table": 1,
+        "hand": 50,
+        "starting": 4770,
+        "ending": 3822,
+        "net_bb": -31.6,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Jd",
+          "6h"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 79,
+        "pot": 252,
+        "pot_odds": 0.2387,
+        "small_bet": false,
+        "paid": 79,
+        "stack_bb": 157.97,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-0-86621940-3-base.json.gz",
+        "table": 1,
+        "hand": 22,
+        "starting": 506,
+        "ending": 426,
+        "net_bb": -20.0,
+        "frame": 6,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "6s",
+          "3h"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 4,
+        "pot": 14,
+        "pot_odds": 0.2222,
+        "small_bet": false,
+        "paid": 4,
+        "stack_bb": 125.5,
+        "heads_up": true,
+        "opponent": "myAI03_beat_examples",
+        "opponent_hole": [
+          "Jc",
+          "7s"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621941-2-base.json.gz",
+        "table": 1,
+        "hand": 2,
+        "starting": 2420,
+        "ending": 2344,
+        "net_bb": -19.0,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "4s",
+          "Tc"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 12,
+        "pot": 24,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 12,
+        "stack_bb": 604.0,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621930-0-base.json.gz",
+        "table": 1,
+        "hand": 37,
+        "starting": 2988,
+        "ending": 2772,
+        "net_bb": -12.0,
+        "frame": 6,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "3d",
+          "6s"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 36,
+        "pot": 72,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 36,
+        "stack_bb": 165.0,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "Ad",
+          "2s"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621912-1-base.json.gz",
+        "table": 1,
+        "hand": 26,
+        "starting": 6585,
+        "ending": 6489,
+        "net_bb": -8.0,
+        "frame": 5,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "7c",
+          "4d"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 12,
+        "pot": 48,
+        "pot_odds": 0.2,
+        "small_bet": true,
+        "paid": 12,
+        "stack_bb": 547.75,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621941-3-base.json.gz",
+        "table": 1,
+        "hand": 51,
+        "starting": 637,
+        "ending": 501,
+        "net_bb": -6.8,
+        "frame": 8,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Td",
+          "7s"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 20,
+        "pot": 75,
+        "pot_odds": 0.2105,
+        "small_bet": false,
+        "paid": 20,
+        "stack_bb": 30.8,
+        "heads_up": true,
+        "opponent": "myAIkag",
+        "opponent_hole": [
+          "Ah",
+          "Ac"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621917-4-base.json.gz",
+        "table": 1,
+        "hand": 14,
+        "starting": 2428,
+        "ending": 2406,
+        "net_bb": -5.5,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "5c",
+          "Jd"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 10,
+        "pot": 20,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 10,
+        "stack_bb": 606.0,
+        "heads_up": true,
+        "opponent": "myAI03_generalize",
+        "opponent_hole": [
+          "Td",
+          "Ts"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621939-0-base.json.gz",
+        "table": 1,
+        "hand": 46,
+        "starting": 6554,
+        "ending": 6400,
+        "net_bb": -5.1333,
+        "frame": 6,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "5s",
+          "8c"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 63,
+        "pot": 126,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 63,
+        "stack_bb": 217.43,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "8h",
+          "As"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621939-0-base.json.gz",
+        "table": 1,
+        "hand": 52,
+        "starting": 8402,
+        "ending": 8251,
+        "net_bb": -5.0333,
+        "frame": 6,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "5h",
+          "2s"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 30,
+        "pot": 93,
+        "pot_odds": 0.2439,
+        "small_bet": false,
+        "paid": 30,
+        "stack_bb": 279.03,
+        "heads_up": true,
+        "opponent": "myAI8",
+        "opponent_hole": [
+          "Kc",
+          "9d"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-0-86621937-1-base.json.gz",
+        "table": 1,
+        "hand": 22,
+        "starting": 207,
+        "ending": 187,
+        "net_bb": -5.0,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Th",
+          "7d"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 16,
+        "pot": 32,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 16,
+        "stack_bb": 50.75,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621912-1-base.json.gz",
+        "table": 1,
+        "hand": 41,
+        "starting": 6396,
+        "ending": 6306,
+        "net_bb": -5.0,
+        "frame": 5,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "9s",
+          "5h"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 36,
+        "pot": 72,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 36,
+        "stack_bb": 354.33,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "2d",
+          "Jc"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621920-0-base.json.gz",
+        "table": 1,
+        "hand": 68,
+        "starting": 3157,
+        "ending": 2962,
+        "net_bb": -4.875,
+        "frame": 7,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "9d",
+          "2h"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 112,
+        "pot": 224,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 112,
+        "stack_bb": 77.85,
+        "heads_up": true,
+        "opponent": "myAI03_generalize",
+        "opponent_hole": [
+          "Ah",
+          "Qc"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-1-86621920-1-base.json.gz",
+        "table": 1,
+        "hand": 49,
+        "starting": 1369,
+        "ending": 1273,
+        "net_bb": -4.8,
+        "frame": 8,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "Td",
+          "5s"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 75,
+        "pot": 150,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 75,
+        "stack_bb": 67.4,
+        "heads_up": false,
+        "opponent": null,
+        "opponent_hole": null,
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-0-86621940-3-base.json.gz",
+        "table": 1,
+        "hand": 49,
+        "starting": 277,
+        "ending": 233,
+        "net_bb": -4.4,
+        "frame": 6,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "9d",
+          "4c"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 23,
+        "pot": 46,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 23,
+        "stack_bb": 26.6,
+        "heads_up": true,
+        "opponent": "myAI03_beat_examples",
+        "opponent_hole": [
+          "Ks",
+          "Kc"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      },
+      {
+        "file": "holdout-2-86621912-1-base.json.gz",
+        "table": 1,
+        "hand": 53,
+        "starting": 8400,
+        "ending": 8277,
+        "net_bb": -4.1,
+        "frame": 5,
+        "street": "preflop",
+        "action": "call",
+        "hole": [
+          "4c",
+          "8d"
+        ],
+        "board": [],
+        "hand_class": "weak offsuit",
+        "to_call": 62,
+        "pot": 124,
+        "pot_odds": 0.3333,
+        "small_bet": false,
+        "paid": 62,
+        "stack_bb": 278.97,
+        "heads_up": true,
+        "opponent": "myAI03_examples80",
+        "opponent_hole": [
+          "2h",
+          "4d"
+        ],
+        "closes_all_in": false,
+        "first_vs_raise": true,
+        "first_unraised": false
+      }
+    ]
+  }
+}

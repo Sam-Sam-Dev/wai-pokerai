@@ -1,0 +1,9 @@
+stage,opponent,submission_wins,opponent_wins,submission_mean_wai,opponent_mean_wai,bad_actions
+round8,myAI2_original_256x128,9,15,1728,2032.04,0
+round8,pilot_control_256x128,17,7,2118.67,1728.83,0
+round8,pilot_128x128,16,8,2081.88,1695.33,0
+round8,pilot_256x256,16,8,2065.67,1749.75,0
+final,myAI2_original_256x128,10,14,2754,3095.08,0
+final,pilot_control_256x128,18,6,3213.25,2409,0
+final,pilot_128x128,15,9,3070.46,2717.5,0
+final,pilot_256x256,14,10,2951.75,2792,0

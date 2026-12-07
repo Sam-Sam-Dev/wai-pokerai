@@ -1,0 +1,9 @@
+suite,bot,opponent,shared_matches,finished_ahead,ahead_pct
+heads-up,bots/s,myAI,128,26,20.31
+heads-up,myAI,bots/s,128,102,79.69
+heads-up,myAI,myAI1,128,67,52.34
+heads-up,myAI,myAI9_distilled,128,58,45.31
+heads-up,myAI,myAI_ultimate_v2,128,66,51.56
+heads-up,myAI1,myAI,128,61,47.66
+heads-up,myAI9_distilled,myAI,128,70,54.69
+heads-up,myAI_ultimate_v2,myAI,128,62,48.44

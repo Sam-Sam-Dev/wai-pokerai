@@ -1,0 +1,11 @@
+stage,bot,matches,wins,mean_wai,bad_actions,actions,below_320,classifier_calls
+round8,myAI2_original_256x128,96,64,2087.8,0,14017,0,7602
+round8,myAI_original_512x256x128,96,58,1998.55,0,12580,0,6817
+round8,pilot_control_256x128,96,43,1859.22,0,10466,0,5693
+round8,pilot_128x128,96,38,1757.39,0,9375,0,5101
+round8,pilot_256x256,96,37,1779.66,0,11742,0,6396
+final,myAI2_original_256x128,96,66,3154,0,13693,0,7384
+final,myAI_original_512x256x128,96,57,2997.36,0,13348,0,7240
+final,pilot_128x128,96,42,2731.62,0,8813,0,4786
+final,pilot_256x256,96,38,2711.26,0,10561,0,5766
+final,pilot_control_256x128,96,37,2657.25,0,10212,0,5553

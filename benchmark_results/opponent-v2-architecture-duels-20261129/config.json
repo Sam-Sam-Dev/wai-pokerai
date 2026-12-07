@@ -1,0 +1,68 @@
+{
+  "seed": 2026112952,
+  "pairs": 12,
+  "stages": {
+    "round8": {
+      "starting_stack": 1200,
+      "blinds": [
+        2,
+        4
+      ],
+      "placement_bonus": 20
+    },
+    "final": {
+      "starting_stack": 1800,
+      "blinds": [
+        3,
+        6
+      ],
+      "placement_bonus": 30
+    }
+  },
+  "planned_matches": 480,
+  "policy": "myAI2.py",
+  "policy_sha256": "63d632e6ddd63a9a40be2bba953c72e4789ab62ea7bbd94675246acc3f1291c4",
+  "default_rules": {
+    "hands": 0,
+    "stack": 200,
+    "timeout": 1,
+    "small_blind": 1,
+    "big_blind": 2,
+    "blinds_up_every_orbits": 0,
+    "blinds_up_every_hands": 15,
+    "blind_levels": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "cut_every_orbits": 0,
+    "cut_every_hands": 0,
+    "cut_share": 0.25,
+    "ante": 0.25,
+    "ante_from_orbit": 0,
+    "ante_from_level": 4
+  },
+  "checkpoints": {
+    "myAI2_original_256x128": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/opponent_best_2_w.pth",
+      "sha256": "69631247268fb9e40ec6de4c9d359ba074b44bf36e3c554b2af3cf610d10027f"
+    },
+    "myAI_original_512x256x128": {
+      "path": "/Users/samsamhq/Documents/waipoker/wai-pokerai/opponent_best_3.pth",
+      "sha256": "7291b9492e15afc83ae9d2a891b34f7ecf168792471785df843de3cf5fcab244"
+    },
+    "pilot_control_256x128": {
+      "path": "/Users/samsamhq/Documents/waipoker/phh-dataset-main/experiments/supervised_branches_20261129/v2_bb_256x128.pth",
+      "sha256": "18180075516c13cbe3feb8626a7da0ef31811f165f17c06154a42d0afbb04192"
+    },
+    "pilot_128x128": {
+      "path": "/Users/samsamhq/Documents/waipoker/phh-dataset-main/experiments/supervised_branches_20261129/v2_bb_128x128.pth",
+      "sha256": "baeb86b3058670bccfc32fd28babcb6cfa4c9d0dbaf4050380e11198b639dd81"
+    },
+    "pilot_256x256": {
+      "path": "/Users/samsamhq/Documents/waipoker/phh-dataset-main/experiments/supervised_branches_20261129/v2_bb_256x256.pth",
+      "sha256": "b2b24d008e607f4cbbe6e538eab1025352248de595fb35b204d0d8f47fa51e8b"
+    }
+  }
+}

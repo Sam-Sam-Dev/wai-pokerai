@@ -18,6 +18,7 @@ class Rules:
 
         self.hands: int = rules["hands"]
         self.stack: int = rules["stack"]
+        self.bonus: int = rules["bonus"]
         self.timeout: float = rules["timeout"]
 
         self.small_blind: int = rules["blinds"]["small"]
@@ -63,6 +64,7 @@ class Rules:
 
         whole("hands", self.hands, 0)
         whole("stack", self.stack, 1)
+        whole("bonus", self.bonus, 0)
         number("timeout", self.timeout, 0)
 
         whole("the small blind", self.small_blind, 1)

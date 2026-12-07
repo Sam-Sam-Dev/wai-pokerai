@@ -1,0 +1,3 @@
+suite,bot,opponent,shared_matches,finished_ahead,ahead_pct
+heads-up,myAI03_beat_examples,myAI_ultimate_v2,128,55,42.97
+heads-up,myAI_ultimate_v2,myAI03_beat_examples,128,73,57.03

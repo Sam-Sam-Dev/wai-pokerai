@@ -432,8 +432,12 @@ if MODEL_PATH.is_file():
             or checkpoint.get('input_features') != INPUT_SIZE
             or tuple(checkpoint.get('classes', ())) != CLASSES):
         raise ValueError('Expected an opponent-v2 19-class / 1940-feature checkpoint')
-    _MODEL = nn.Sequential(nn.Linear(INPUT_SIZE, 256), nn.ReLU(), nn.Dropout(.15),
-                           nn.Linear(256, 128), nn.ReLU(), nn.Dropout(.15), nn.Linear(128, len(CLASSES)))
+    widths = checkpoint.get('hidden_sizes', [256, 128])
+    layers, size = [], INPUT_SIZE
+    for width in widths:
+        layers.extend((nn.Linear(size, width), nn.ReLU(), nn.Dropout(checkpoint.get('dropout', .15))))
+        size = width
+    _MODEL = nn.Sequential(*layers, nn.Linear(size, len(CLASSES)))
     _MODEL.load_state_dict(checkpoint['model_state_dict'])
     _MODEL.eval()
     _MEAN, _STD = checkpoint['mean'].float(), checkpoint['std'].float()
@@ -701,14 +705,15 @@ def defaultAI(state: GameState) -> Action:
     return Action.check() if to_call <= 0 else Action.fold()
 
 
-def myAI(state: GameState) -> Action:
+def myAI(state: GameState, *, memory: Memory | None = None) -> Action:
     start = time.perf_counter()
     #log_completed_hands(state)
-    hero_id = state.my_player.id
-    memory = _MEMORIES.setdefault(hero_id, Memory())
-    _MEMORIES.move_to_end(hero_id)
-    if len(_MEMORIES) > 32:
-        _MEMORIES.popitem(last=False)
+    if memory is None:
+        hero_id = state.my_player.id
+        memory = _MEMORIES.setdefault(hero_id, Memory())
+        _MEMORIES.move_to_end(hero_id)
+        if len(_MEMORIES) > 32:
+            _MEMORIES.popitem(last=False)
     _learn(state, memory, start+DECISION_SECONDS)
     if state.previous_hands:
         memory.latest_hand = max(record.number for record in state.previous_hands)

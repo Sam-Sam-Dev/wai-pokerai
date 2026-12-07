@@ -1,0 +1,120 @@
+[
+  {
+    "bot": "bots/rl6/myAI_rl6_human_balanced_e04",
+    "checkpoint": "rl6/runs/human-balanced/last.pt",
+    "weights_sha256": "538c33b10157fc6119857c4921e51049205d9e6ef390c3f9b922159e14db98cd",
+    "duplicate_of": null,
+    "progress": {
+      "epoch": 4
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_human_first_e04",
+    "checkpoint": "rl6/runs/human-first/last.pt",
+    "weights_sha256": "9decce408ea69594b87f4011f0e42073a539786309728644cb403dcbbfdf4ffb",
+    "duplicate_of": null,
+    "progress": {
+      "epoch": 4
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_human_first_e09",
+    "checkpoint": "rl6/runs/human-first-12ep/checkpoint.pt",
+    "weights_sha256": "3d3f2b11b70b8fd040dbcc57258e8b6c1c222895f95ec5854290030723dea014",
+    "duplicate_of": null,
+    "progress": {
+      "human_epoch": 9
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_human_first_e12",
+    "checkpoint": "rl6/runs/human-first-12ep/last.pt",
+    "weights_sha256": "ae76c60e60c58c9819721a91950171ee8b104d934045fc3fc0685a30e00e65d8",
+    "duplicate_of": null,
+    "progress": {
+      "epoch": 12
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_human_first_e16",
+    "checkpoint": "rl6/runs/human-first-16ep/last.pt",
+    "weights_sha256": "79b8cd1d3e952631b2dbb1c63d865372103d8c97881ec4fc0fcb92ae70bc8b20",
+    "duplicate_of": null,
+    "progress": {
+      "epoch": 16
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_human_first_e20",
+    "checkpoint": "rl6/runs/human-first-20ep/last.pt",
+    "weights_sha256": "854d4cc2314b462737011134cbee02389f05c25b75dda3fc4f6313efb4721b92",
+    "duplicate_of": null,
+    "progress": {
+      "epoch": 20
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_human_first_e08",
+    "checkpoint": "rl6/runs/human-first-8ep/last.pt",
+    "weights_sha256": "10bf93988a8b1092671053d1ff4654ad7fc385e72d76b570ebe8a59d9ef63128",
+    "duplicate_of": null,
+    "progress": {
+      "epoch": 8
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_native",
+    "checkpoint": "rl6/runs/native/checkpoint.pt",
+    "weights_sha256": "a94479e28310ea74e5245d01530f6577b4dd6f45b06f7eec00ae300303125165",
+    "duplicate_of": null,
+    "progress": {
+      "step": 100
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_self_play",
+    "checkpoint": "rl6/runs/self-play/checkpoint.pt",
+    "weights_sha256": "1e3943f6fe24b694a779ce871c25e9e2d9373c713787ad005701db6c726c9fdc",
+    "duplicate_of": null,
+    "progress": {
+      "step": 100
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_self_play2k",
+    "checkpoint": "rl6/runs/self-play2k/checkpoint.pt",
+    "weights_sha256": "1e3943f6fe24b694a779ce871c25e9e2d9373c713787ad005701db6c726c9fdc",
+    "duplicate_of": "bots/rl6/myAI_rl6_self_play",
+    "progress": {
+      "step": 100
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_self_play5k",
+    "checkpoint": "rl6/runs/self-play5k/checkpoint.pt",
+    "weights_sha256": "05080fa2154657a408a2ba72cbbda60fe1f9644898a594e298da8bbeba966479",
+    "duplicate_of": null,
+    "progress": {
+      "step": 80000,
+      "block": 5000
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_wai_self_play",
+    "checkpoint": "rl6/runs/wai-self-play/checkpoint.pt",
+    "weights_sha256": "d35fd2e8d25456495421b8f18252ae15df1d1ee2b148020add022d664e685527",
+    "duplicate_of": null,
+    "progress": {
+      "step": 100
+    }
+  },
+  {
+    "bot": "bots/rl6/myAI_rl6_wai_self_play1k",
+    "checkpoint": "rl6/runs/wai-self-play1k/checkpoint.pt",
+    "weights_sha256": "7f17a20ddcc380209e27ba5326d71d299917fe5e5e40e4f26890f52e25ecd28f",
+    "duplicate_of": null,
+    "progress": {
+      "step": 1000
+    }
+  }
+]

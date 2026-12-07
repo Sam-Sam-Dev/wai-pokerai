@@ -11,16 +11,13 @@ from .rules import Rules
 TABLE_SIZE = 8  # The most players who can sit at one table
 
 
-BONUS_CHIPS = 10  # Added to a player's score for last place, twice for the place above, and so on up to the winner
-
-
-def score(peak: int, place: int, entrants: int) -> int:
+def score(peak: int, place: int, entrants: int, bonus: int) -> int:
     # A player's score, for keeping a table of results from week to week: their peak chips, the most chips they had at the end
-    # of any hand, and a bonus for where they finished: BONUS_CHIPS for last, twice that for the place above, and so on.
+    # of any hand, and a bonus for where they finished: the rules' bonus for last, twice that for the place above, and so on.
     #
     # Most of it is for building a stack. A bot which folds every hand can outlast bots which gamble with each other, but it never
     # wins a pot, so its peak chips stay at about its starting stack and it only gets the bonus for where it finished.
-    return peak + BONUS_CHIPS * (entrants + 1 - place)
+    return peak + bonus * (entrants + 1 - place)
 
 
 @dataclass
@@ -184,7 +181,7 @@ class Tournament:
 
         for place, result in enumerate(results, start=1):
             result.place = place
-            result.score = score(result.peak, place, self.entrants)
+            result.score = score(result.peak, place, self.entrants, self.rules.bonus)
 
         return results
 

@@ -88,7 +88,7 @@ Please note, command line tools will not work from a github codespace, instead t
 
 ## 🎯 Running the Game
 
-Installing the project gives you a `poker` command, which plays AIs against each other. An AI is any python file with a `myAI` function, and there are a few simple ones to play against in the `examples` folder. At least 2 AIs can play. More than 8 are split between tables, and `poker run` opens a window for each table. The game is played by the [Tournament Rules](#-tournament-rules) below. When it ends, poker prints where everyone finished, the hand (and table) on which each player went out, and everyone's score.
+Installing the project gives you a `poker` command, which plays AIs against each other. An AI is any python file with a `myAI` function, and there are a few simple ones to play against in the `examples` folder. At least 2 AIs can play. More than 8 are split between tables, and `poker run` shows all tables in one window. The game is played by the [Tournament Rules](#-tournament-rules) below. When it ends, poker prints where everyone finished, the hand (and table) on which each player went out, and everyone's score.
 
 The bots in the `examples` folder each follow one simple rule. A rule never changes as the flop, turn and river are dealt:
 
@@ -136,6 +136,15 @@ poker test 100 myAI.py examples/call.py examples/raise_by_big_blind_unless_raise
 ```
 
 This plays 100 matches without showing them, and prints how each AI did.
+
+#### Replay a saved match
+
+Use `--replays` to save matches from `poker test`. Pass a saved match file to `poker replay` to open it in the viewer.
+
+```bash
+poker test 1 myAI.py examples/call.py --hands 20 --replays replays
+poker replay replays/game-1.json.gz
+```
 
 #### 🎲 Deterministic testing
 ```bash

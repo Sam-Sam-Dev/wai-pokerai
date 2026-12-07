@@ -24,7 +24,7 @@ from test_myAI2 import state
 
 def load(path):
     with patch.dict(os.environ,POKER_OPPONENT_MODEL=str(path)):
-        spec=importlib.util.spec_from_file_location('myai3_test',ROOT/'myAI3.py')
+        spec=importlib.util.spec_from_file_location('large_opponent_bot_test', ROOT/'myAI.py')
         module=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module

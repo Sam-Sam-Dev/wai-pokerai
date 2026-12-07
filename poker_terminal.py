@@ -137,9 +137,13 @@ class Hand:
                 return seat
         return None
 
+    @property
+    def minimum_raise_increment(self):
+        return self.min_raise
+
     def can_raise(self, seat):
         reopened = (seat.id not in self.since_full_raise or
-                    self.current_bet-self.last_acted_at.get(seat.id, self.current_bet) >= self.min_raise)
+                    self.current_bet-self.last_acted_at.get(seat.id, self.current_bet) >= self.minimum_raise_increment)
         return (reopened and
                 seat.stack > self.current_bet-seat.bet and
                 any(other.id != seat.id and not other.folded and other.stack for other in self.seats))
@@ -172,8 +176,8 @@ class Hand:
             if target <= self.current_bet or target > seat.bet+seat.stack:
                 raise ValueError(f'Raise total must exceed {self.current_bet} and be <= {seat.bet+seat.stack}.')
             increment = target-self.current_bet
-            if increment < self.min_raise and target != seat.bet+seat.stack:
-                raise ValueError(f'Minimum raise-to is {self.current_bet+self.min_raise}; a short all-in is allowed.')
+            if increment < self.minimum_raise_increment and target != seat.bet+seat.stack:
+                raise ValueError(f'Minimum raise-to is {self.current_bet+self.minimum_raise_increment}; a short all-in is allowed.')
         self.undo_stack.append(copy.deepcopy((self.seats, self.actions, self.acted,
                              self.since_full_raise, self.last_acted_at, self.pot, self.current_bet, self.min_raise, self.cursor)))
         if kind == 'fold':
@@ -185,7 +189,7 @@ class Hand:
             increment = target-self.current_bet
             self.pay(seat, target-seat.bet)
             self.current_bet = target
-            if increment >= self.min_raise:
+            if increment >= self.minimum_raise_increment:
                 self.min_raise = increment
                 self.since_full_raise.clear()
             action_kind = Action.Kind.RAISE
@@ -243,7 +247,7 @@ class Hand:
         hero = next(p for p in players if p.id == self.hero_id)
         return GameState(my_player=hero, players=players, chips_in_pot=self.pot,
                          community_cards=set(self.board), small_blind=self.small,
-                         big_blind=self.big, ante=self.ante, min_raise=self.min_raise,
+                         big_blind=self.big, ante=self.ante, min_raise=self.minimum_raise_increment,
                          history=copy.deepcopy(self.actions))
 
     def pots(self):

@@ -34,3 +34,24 @@ Each run writes a folder under `benchmark_results/grand-*`, or to the fresh dire
 - `matches.jsonl` records each lineup, seed and final standings. `config.json` records the roster and settings.
 
 Compare the rotating-table and full-field leaders, then check how often they beat each other and the strongest challengers. Use WAI score when ranking for the competition's scoring formula. Check bad actions for timeouts, exceptions and illegal moves grouped together. Give close results more matches on fresh seeds before choosing a winner.
+
+## Starting stacks, blinds and antes
+
+Both `poker test` and the grand benchmark accept `--stack`, `--blinds SMALL/BIG`, and `--rules FILE`. Stack and blind flags override any values from the rules file. The benchmark records the effective settings in `config.json`.
+
+For example, save the following as `ante-rules.yaml` to post a three-chip ante per player from the first hand.
+
+```yaml
+ante:
+  chips: 3
+  from_level: 1
+  from_orbit: 0
+```
+
+```sh
+./wai-pokerai/grand_benchmark.sh --include myAI myAI2 \
+  --batches 0 --full-field 0 --duels 12 \
+  --stack 700 --blinds 7/14 --rules ante-rules.yaml
+```
+
+The WAI engine posts antes into the pot before the blinds. It scales the ante as the big blind rises and rounds to whole chips. Set `ante.chips` to zero for an ante-free match. Without overrides, WAI opens at 200 chips per bot and 1/2 blinds, with antes enabled from blind level 4.

@@ -46,12 +46,12 @@ class LoggingTests(unittest.TestCase):
             self.assertEqual([a for a in record['actions'] if a.startswith('d db')],
                              ['d db 2s7hJd', 'd db Ts', 'd db 9s'])
 
-    def test_entrypoint_calls_logger(self):
+    def test_competition_entrypoint_does_not_log(self):
         me = MyPlayer(id=1, blind=Blind.SMALL, chips_in_stack=100, hole_cards={card('Ah'),card('Kd')})
         state = GameState(my_player=me, players=[me])
         with patch.object(bot, 'log_completed_hands') as logger, patch.object(bot, '_learn'):
             bot.myAI(state)
-            logger.assert_called_once_with(state)
+            logger.assert_not_called()
 
 
 if __name__ == '__main__':
